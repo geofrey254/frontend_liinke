@@ -18,9 +18,9 @@ export default function Hero() {
           <div className="flex flex-col">
             {/* Headline */}
             <h1 className="mt-7 text-5xl font-bold leading-[1.08] tracking-tight text-black sm:text-6xl lg:text-7xl">
-              Guest Access, <br />
-              <span className="text-emerald-700">Completely</span> <br />
-              Under Control.
+              The Complete <br />
+              <span className="text-emerald-700">Guest Operations</span> <br />
+              Platform{" "}
             </h1>
 
             {/* Body copy */}

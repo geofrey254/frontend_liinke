@@ -21,13 +21,11 @@ export default function Navbar() {
   const router = useRouter();
 
   const NavLinks = [
+    { name: "About", href: "/about" },
+
     {
-      name: "Products",
-      subLinks: [
-        { name: "Business Cards", href: "/products/cards" },
-        { name: "Badges", href: "/products/badges" },
-        { name: "Verification", href: "/products/verification" },
-      ],
+      name: "Product",
+      href: "/product",
     },
     {
       name: "Solutions",
@@ -36,8 +34,7 @@ export default function Navbar() {
         { name: "Enterprise Identity", href: "/solutions/enterprise" },
       ],
     },
-    { name: "Resources", href: "/resources" },
-    { name: "Enterprise", href: "/enterprise" },
+    { name: "Industries", href: "/industries" },
     { name: "Pricing", href: "/pricing" },
   ];
 
@@ -51,7 +48,7 @@ export default function Navbar() {
             alt="Liinke Logo"
             width={500}
             height={500}
-            className="w-28 md:w-32"
+            className="w-28 md:w-28"
           />
         </Link>
 
@@ -60,7 +57,7 @@ export default function Navbar() {
           {NavLinks.map((link) =>
             link.subLinks ? (
               <DropdownMenu key={link.name}>
-                <DropdownMenuTrigger className="flex items-center gap-1 text-gray-700 hover:text-gray-900 px-2 py-1 cursor-pointer outline-none focus:border-0">
+                <DropdownMenuTrigger className="flex items-center text-sm gap-1 text-gray-700 hover:text-gray-900 px-2 py-1 cursor-pointer outline-none focus:border-0">
                   {link.name} <HiChevronDown className="text-sm" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-48 bg-white border border-black shadow-md">
@@ -80,7 +77,7 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.href ?? "#"}
-                className="text-gray-700 hover:text-gray-900 px-2 py-1"
+                className="text-gray-700 text-sm hover:text-gray-900 hover:rounded-3xl hover:border hover:border-black px-2 py-1"
               >
                 {link.name}
               </Link>
@@ -92,11 +89,14 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-4">
           <Link
             href="/login"
-            className="bg-black text-white px-4 py-2 rounded-lg hover:bg-black/80"
+            className="bg-black text-sm text-white px-4 py-2 rounded-lg hover:bg-black/80"
           >
             Log in
           </Link>
-          <Link href="/signup" className="text-black rounded-lg cursor-pointer">
+          <Link
+            href="/signup"
+            className="text-black text-sm rounded-lg cursor-pointer"
+          >
             Sign Up
           </Link>
         </div>

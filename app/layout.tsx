@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
-import { worksans } from "../fonts/fonts";
 import "./globals.css";
+
+// google fonts
+import { Plus_Jakarta_Sans } from "next/font/google";
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+});
 
 // navigation
 import Navbar from "@/components/layouts/navigation/Navbar";
@@ -17,7 +24,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${worksans.className} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${plusJakartaSans.className} h-full antialiased`}
+    >
       <body className="min-h-full flex flex-col font-sans">
         <Navbar />
         {children}

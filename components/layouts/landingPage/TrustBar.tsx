@@ -1,20 +1,21 @@
 const ORGS = [
   "Universities",
-  "Governments",
-  "Corporate Enterprises",
-  "Religious Bodies",
-  "Sports Venues",
-  "Media Organizations",
+  "Government Agencies",
+  "Enterprises",
+  "Faith Organizations",
+  "Sports & Entertainment Venues",
+  "Media Companies",
 ];
 
 export function TrustBar() {
   return (
     <section className="border-t border-line-soft bg-white py-10 lg:py-12 px-4 md:px-6 2xl:px-24">
-      <div className="container-px mx-auto max-w-[1440px]">
+      <div className="container-px mx-auto">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[15px] text-ink/70">
-            Trusted by <span className="font-bold text-teal-600">500+</span>{" "}
-            organizations across events worldwide
+            Built for organizations{" "}
+            <span className="text-teal-600">managing events</span>, venues, and
+            communities at scale
           </p>
           <a
             href="#about"

@@ -54,9 +54,9 @@ export function Hero() {
         </div>
 
         {/* Right: dashboard mockup */}
-        <div className="relative mx-auto h-[500px] w-full max-w-[550px] sm:h-[460px] lg:h-[480px]">
+        <div className="relative mx-auto h-[300px] w-full max-w-[550px] sm:h-[460px] lg:h-[480px]">
           {/* Main dashboard card */}
-          <div className="absolute left-0 top-0 w-full">
+          <div className="absolute left-0 -top-10 md:top-0 w-full">
             <Image
               src="/illustrations/dashboardcard.png"
               alt="Dashboard Mockup"
@@ -67,7 +67,7 @@ export function Hero() {
           </div>
 
           {/* Recent check-ins floating card */}
-          <div className="absolute bottom-0 -left-20 w-[78%] ">
+          <div className="absolute top-28 md:bottom-0 right-0 md:-left-20 w-[78%] ">
             <Image
               src="/illustrations/checkincard.png"
               alt="Recent Check-ins"

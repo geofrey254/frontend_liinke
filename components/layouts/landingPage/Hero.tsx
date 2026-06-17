@@ -1,130 +1,83 @@
-import React from "react";
-import Link from "next/link";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 
-export default function Hero() {
+import Image from "next/image";
+import Link from "next/link";
+
+// icons
+import { FaStarOfLife } from "react-icons/fa";
+import { HiOutlinePlay } from "react-icons/hi";
+
+export function Hero() {
   return (
-    <section className="relative bg-white overflow-hidden">
-      {/* Subtle grid texture */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-ellipse(80%_60%_at_50%_50%,black,transparent)]" />
+    <section
+      id="home"
+      className="relative overflow-hidden bg-white py-16 lg:py-14 2xl:py-8 px-4 md:px-6 2xl:px-24 flex justify-center items-center min-h-screen 2xl:min-h-[40vh]"
+    >
+      <div className="container-px mx-auto grid grid-cols-1 items-center gap-16 lg:grid-cols-2 lg:gap-12">
+        {/* Left: copy */}
+        <div>
+          <p className="text-xs font-bold uppercase tracking-wider text-teal-600">
+            Liinke Product Overview
+          </p>
 
-      {/* Top border accent */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-emerald-500/40" />
+          <h1 className="mt-5 text-[40px] font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[56px]">
+            The Complete Guest Operations Platform{" "}
+            <span className="inline-block align-middle text-[0.85em]">
+              <FaStarOfLife />
+            </span>
+          </h1>
 
-      <div className="relative mx-auto flex min-h-svh w-full max-w-7xl items-center px-6 py-24 sm:px-8 lg:px-12">
-        <div className="grid w-full items-center gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24">
-          {/* ── Left Column ── */}
-          <div className="flex flex-col">
-            {/* Headline */}
-            <h1 className="mt-7 text-5xl font-bold leading-[1.08] tracking-tight text-black sm:text-6xl lg:text-7xl">
-              The Complete <br />
-              <span className="text-emerald-700">Guest Operations</span> <br />
-              Platform{" "}
-            </h1>
+          <p className="mt-6 max-w-md text-base leading-relaxed text-ink/55">
+            Create, distribute, manage, and validate guest access for events at
+            any scale. From graduations to government summits, Liinke gives
+            organizations complete control.
+          </p>
 
-            {/* Body copy */}
-            <p className="mt-7 max-w-lg text-lg leading-relaxed text-slate-400">
-              Issue, distribute, and validate accreditation for events at any
-              scale — from corporate summits to government ceremonies. One
-              platform, zero gaps.
-            </p>
-
-            {/* CTAs */}
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Button
-                asChild
-                size="lg"
-                className="bg-emerald-500 px-7 text-slate-950 hover:bg-emerald-400 focus-visible:ring-emerald-500"
-              >
-                <Link href="#get-started">Get Started</Link>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="border-emerald-500/30 px-7 text-emerald-500 hover:bg-emerald-500/10 hover:border-emerald-500/30 focus-visible:ring-emerald-500/30"
-              >
-                <Link href="#book-a-demo">Book a Demo</Link>
-              </Button>
-            </div>
-
-            {/* Trust strip */}
-            <div className="mt-12 flex items-center gap-6 border-t border-emerald-500/30 pt-8">
-              {[
-                ["99.9%", "Uptime SLA"],
-                ["2M+", "Passes Issued"],
-                ["ISO 27001", "Certified"],
-              ].map(([stat, label]) => (
-                <div key={label} className="flex flex-col">
-                  <span className="font-mono text-base font-semibold text-black">
-                    {stat}
-                  </span>
-                  <span className="mt-0.5 text-xs text-slate-500">{label}</span>
-                </div>
-              ))}
-            </div>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Button variant="outline" size="lg" asChild>
+              <Link href="#features">See all features →</Link>
+            </Button>
+            <Link
+              href="#book-demo"
+              className="flex items-center gap-2 bg-teal-600 text-white hover:bg-teal-700 px-4 py-2 rounded-lg text-sm font-semibold transition-colors duration-200"
+            >
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/20">
+                <HiOutlinePlay size={11} />
+              </span>
+              Book a Demo
+            </Link>
           </div>
 
-          {/* ── Right Column — Access Pass Card ── */}
-          <div className="relative flex items-center justify-center">
-            {/* Faint geometric accent rings */}
-            <div className="absolute -top-12 -right-12 h-64 w-64 rounded-full border border-white/5" />
-            <div className="absolute -bottom-8 -left-8 h-40 w-40 rounded-full border border-emerald-500/10" />
+          <div className="mt-14 hidden border-l-2 border-line pl-3 text-sm text-ink/35 lg:block">
+            Scroll down to explore
+          </div>
+        </div>
 
-            <div className="w-full max-w-sm">
-              <HeroIllustration />
+        {/* Right: dashboard mockup */}
+        <div className="relative mx-auto h-[500px] w-full max-w-[550px] sm:h-[460px] lg:h-[480px]">
+          {/* Main dashboard card */}
+          <div className="absolute left-0 top-0 w-full">
+            <Image
+              src="/illustrations/dashboardcard.png"
+              alt="Dashboard Mockup"
+              width={500}
+              height={500}
+              className="w-full h-full object-cover"
+            />
+          </div>
 
-              {/* Below card — mini activity feed */}
-              <div className="mt-3 overflow-hidden rounded-xl border border-white/8 bg-emerald-100 px-5 py-4">
-                <p className="mb-3 font-mono text-[10px] uppercase tracking-widest text-slate-600">
-                  Recent Activity
-                </p>
-                <div className="space-y-2.5">
-                  {[
-                    ["Gate B2 — Entry scanned", "just now", "emerald"],
-                    ["Pass issued via bulk CSV", "2m ago", "slate"],
-                    ["James Adeyemi — checked in", "4m ago", "slate"],
-                  ].map(([msg, time, color]) => (
-                    <div
-                      key={msg}
-                      className="flex items-center justify-between gap-4"
-                    >
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span
-                          className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                            color === "emerald"
-                              ? "bg-emerald-400"
-                              : "bg-slate-600"
-                          }`}
-                        />
-                        <span className="truncate text-xs text-slate-400">
-                          {msg}
-                        </span>
-                      </div>
-                      <span className="shrink-0 font-mono text-xs text-slate-600">
-                        {time}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+          {/* Recent check-ins floating card */}
+          <div className="absolute bottom-0 -left-20 w-[78%] ">
+            <Image
+              src="/illustrations/checkincard.png"
+              alt="Recent Check-ins"
+              width={500}
+              height={500}
+              className="w-full h-full object-cover"
+            />
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function HeroIllustration() {
-  return (
-    <Image
-      src="/illustrations/hero2.png"
-      alt="Illustration of a person holding a secure event pass, with a shield icon representing security and a network of connected dots representing large-scale events."
-      width={800}
-      height={400}
-      className="h-auto w-full rounded-[1rem] object-cover"
-    />
   );
 }

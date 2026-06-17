@@ -61,7 +61,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-white py-8 md:py-12 lg:py-2">
-      <div className="w-full mx-auto px-4 sm:px-6 lg:px-2">
+      <div className="w-full mx-auto px-4 sm:px-6 lg:px-2 2xl:px-24">
         {/* Floating Container */}
         <div className="bg-white md:rounded-3xl md:shadow-xl border-t md:border border-black overflow-hidden">
           {/* Main Content */}

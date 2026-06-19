@@ -9,7 +9,7 @@ const ORGS = [
 
 export function TrustBar() {
   return (
-    <section className="border-t border-line-soft bg-white py-10 lg:py-12 px-4 md:px-6 2xl:px-24">
+    <section className="border-t border-line-soft bg-white/90 py-10 lg:py-12 px-4 md:px-6 2xl:px-24">
       <div className="container-px mx-auto">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[15px] text-ink/70">

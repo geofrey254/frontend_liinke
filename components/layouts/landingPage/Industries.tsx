@@ -52,7 +52,7 @@ export function Industries() {
           {INDUSTRIES.map((ind) => (
             <div
               key={ind.name}
-              className="grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:grid-cols-[180px_1fr] sm:items-center sm:gap-6"
+              className="grid grid-cols-1 gap-3 rounded-2xl border border-teal-600 bg-white/3 p-6 sm:grid-cols-[180px_1fr] sm:items-center sm:gap-6"
             >
               <h3 className="text-[15px] font-bold text-white">{ind.name}</h3>
               <p className="text-[13px] leading-relaxed text-white/40">

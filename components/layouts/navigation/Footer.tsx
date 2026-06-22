@@ -80,8 +80,9 @@ export default function Footer() {
                   />
                 </Link>
                 <p className="text-slate-600 leading-relaxed text-sm md:text-base max-w-sm">
-                  Verified identity for modern organizations. Build trust with
-                  digital cards, badges, and real-time verification.
+                  Enterprise-grade guest management software for events at any
+                  scale. From access control to analytics, Liinke gives you
+                  complete control over your guest operations.
                 </p>
                 {/* Social Links */}
                 <div className="flex gap-3">

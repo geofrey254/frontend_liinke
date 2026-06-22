@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { FaStarOfLife } from "react-icons/fa";
 
 export function CtaFooter() {
   return (
@@ -11,8 +10,7 @@ export function CtaFooter() {
               Get Started Today
             </p>
             <h2 className="mt-4 flex flex-wrap items-center gap-3 text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-[44px] md:text-6xl w-[80%]">
-              Run events with confidence
-              <FaStarOfLife className="text-white" />
+              Run events with confidence ✳
             </h2>
           </div>
 

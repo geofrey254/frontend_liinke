@@ -1,75 +1,76 @@
-import { Button } from "@/components/ui/button";
-import Image from "next/image";
+"use client";
+
 import Link from "next/link";
-import { FaStarOfLife } from "react-icons/fa";
-import { HiOutlinePlay } from "react-icons/hi";
+import { FiArrowRight, FiPlay } from "react-icons/fi";
 
-export function Hero() {
+// component imports
+import DashboardCard from "./cards/DashboardCard";
+import CheckInsCard from "./cards/CheckInsCard";
+
+export default function HeroSection() {
   return (
-    <section
-      id="home"
-      className="relative overflow-hidden bg-white py-16 lg:py-12 2xl:py-6 px-4 md:px-8 2xl:px-24"
-    >
-      <div className="mx-auto grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        {/* Left: copy */}
-        <div>
-          <p className="text-[11px] font-bold uppercase tracking-widest text-teal-600">
-            Liinke Product Overview
-          </p>
-
-          <h1 className="mt-5 text-[clamp(28px,4vw,44px)] font-extrabold leading-[1.1] tracking-tight text-gray-900">
-            The Complete Guest Operations Platform{" "}
-            <span className="inline-flex align-middle text-teal-600 text-[0.7em]">
-              <FaStarOfLife />
-            </span>
-          </h1>
-
-          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-gray-500">
-            Create, distribute, manage, and validate guest access for events at
-            any scale. From graduations to government summits, Liinke gives
-            organizations complete control.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button variant="outline" size="lg" asChild>
-              <Link href="#features">See all features →</Link>
-            </Button>
-            <Link
-              href="#book-demo"
-              className="flex items-center gap-2 rounded-lg bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-700"
-            >
-              <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full bg-white/20">
-                <HiOutlinePlay size={10} />
+    <section className="bg-white  px-4 md:px-6 2xl:px-24 py-20 md:py-24 flex items-center">
+      <div className="mx-auto px-7 pb-20 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          {/* Left: copy */}
+          <div>
+            {/* Category label */}
+            <div className="flex items-center gap-2 mb-6">
+              <span className="text-[0.72rem] font-bold text-[#1e9579] tracking-[0.1em] uppercase font-jakarta">
+                Liinke Product Overview
               </span>
-              Book a Demo
-            </Link>
+            </div>
+
+            {/* Headline */}
+            <h1 className="font-jakarta font-extrabold text-[clamp(2.4rem,4.5vw,3.8rem)] leading-[1.1] tracking-[-0.03em] text-[#0a0a0a] mb-5">
+              The Complete Guest Operations Platform ✳
+            </h1>
+
+            {/* Subtext */}
+            <p className="font-jakarta text-base leading-[1.7] text-black/50 mb-9 max-w-[440px]">
+              Create, distribute, manage, and validate guest access for events
+              at any scale. From graduations to government summits, Liinke gives
+              organizations complete control.
+            </p>
+
+            {/* CTAs */}
+            <div className="flex flex-wrap gap-3 mb-12">
+              <Link
+                href="#"
+                className="font-jakarta text-[#0a0a0a] border border-[#d0d0d0] px-7 py-3 rounded-full text-[0.9rem] font-semibold inline-flex items-center gap-1.5 transition-colors duration-150 hover:border-[#0a0a0a]"
+              >
+                See all features <FiArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="#"
+                className="font-jakarta bg-[#1e9579] hover:bg-[#197e65] text-white px-7 py-3 rounded-full text-[0.9rem] font-semibold inline-flex items-center gap-2 transition-colors duration-150"
+              >
+                <span className="w-[18px] h-[18px] rounded-full bg-white/25 inline-flex items-center justify-center">
+                  <FiPlay className="w-2.5 h-2.5 fill-white text-white" />
+                </span>
+                Book a Demo
+              </Link>
+            </div>
+
+            {/* Scroll hint */}
+            <div className="flex items-center gap-2">
+              <div className="w-px h-5 bg-black/15" />
+              <span className="font-jakarta text-[0.72rem] text-black/30 font-normal">
+                Scroll down to explore
+              </span>
+            </div>
           </div>
 
-          <p className="mt-12 hidden border-l-2 border-gray-200 pl-3 text-xs text-gray-300 lg:block">
-            Scroll down to explore
-          </p>
-        </div>
-
-        {/* Right: image composition */}
-        <div className="relative w-full" style={{ aspectRatio: "4 / 3.2" }}>
-          <div className="absolute top-28 right-28 w-[90%] 2xl:w-[70%] z-10  overflow-hidden">
-            <Image
-              src="/illustrations/dashboardcard.png"
-              alt="Liinke dashboard overview"
-              width={600}
-              height={412}
-              className="w-full h-auto block"
-            />
-          </div>
-
-          <div className="absolute bottom-0 -left-28 2xl:left-0 2xl:bottom-8 w-[52%] 2xl:w-[42%] z-20 rounded-xl overflow-hidden">
-            <Image
-              src="/illustrations/checkincard.png"
-              alt="Recent check-ins panel"
-              width={360}
-              height={270}
-              className="w-full h-auto block"
-            />
+          {/* Right: stacked product cards */}
+          <div className="relative h-[460px] hidden lg:block">
+            {/* Main dashboard card */}
+            <div className="absolute top-0 right-0 w-[88%] z-[2]">
+              <DashboardCard />
+            </div>
+            {/* Check-ins card — overlapping bottom-left */}
+            <div className="absolute -bottom-4 2xl:-bottom-8 left-0 w-[64%] z-[3]">
+              <CheckInsCard />
+            </div>
           </div>
         </div>
       </div>

@@ -1,27 +1,27 @@
 export const values = [
   {
     title: "Reliability First",
-    desc: "Events can't fail. Neither can we. Every feature we ship is stress-tested against the scenarios that break other platforms — high concurrency, connectivity loss, last-minute list changes.",
+    desc: "Events demand dependable systems. We design every feature with resilience in mind — from peak attendee arrivals to unexpected connectivity challenges.",
   },
   {
     title: "Security by Design",
-    desc: "Access control isn't a feature we added. It's the foundation we built everything on. Every pass, every scan, every session is designed to prevent unauthorized entry.",
+    desc: "Access control isn't an afterthought. It's the foundation of the platform. Every pass, scan, and validation workflow is built to help organizers manage entry with confidence.",
   },
   {
     title: "Operator Empathy",
-    desc: "We build for the people running events — not just attending them. Our design decisions are made by people who've stood at a gate at 7am wondering if the system will hold.",
+    desc: "We build for the people running events. Every workflow is designed to reduce complexity, streamline operations, and help teams stay focused on delivering great experiences.",
   },
   {
     title: "Global by Nature",
-    desc: "Events happen everywhere. Liinke is designed for the organizer in Nairobi, the summit planner in Geneva, and the graduation coordinator in Jakarta — all at once.",
+    desc: "Events happen everywhere. Liinke is designed to support organizers across industries, regions, and event formats with a flexible, cloud-based platform.",
   },
   {
     title: "Speed & Precision",
-    desc: "Seconds matter at the gate. A 3-second scan time is a design requirement, not a benchmark. We optimize for both velocity and accuracy because real events demand both.",
+    desc: "Efficient entry experiences matter. We focus on making credential verification fast, intuitive, and accurate so attendees keep moving and organizers stay in control.",
   },
   {
-    title: "Relentless Improvement",
-    desc: "Every event we power is a data set. Every data set is a lesson. We build feedback loops into everything so that each deployment makes the platform smarter.",
+    title: "Continuous Improvement",
+    desc: "We're constantly refining the platform based on feedback, testing, and evolving event needs. Every iteration is an opportunity to make Liinke better.",
   },
 ];
 
@@ -35,42 +35,9 @@ export const team = [
   },
 ];
 
-export const milestones = [
-  {
-    year: "2021",
-    event:
-      "Founded after a graduation event collapse that left 2,000 guests in a queue for three hours.",
-  },
-  {
-    year: "2022",
-    event:
-      "First enterprise deployment: a 6,000-person corporate conference in Accra, Ghana.",
-  },
-  {
-    year: "2023",
-    event:
-      "Expanded to government and institutional clients. First international summit deployment.",
-  },
-  {
-    year: "2024",
-    event:
-      "50,000-attendee capacity milestone reached. Offline scanning shipped globally.",
-  },
-  {
-    year: "2025",
-    event:
-      "Series A closed. Engineering team scaled to 40 across 3 continents.",
-  },
-  {
-    year: "2026",
-    event:
-      "500+ organizations served. Analytics platform launched. AI roadmap underway.",
-  },
-];
-
 export const stats = [
-  { value: "500+", label: "Organizations trust Liinke" },
-  { value: "2.4M+", label: "Passes issued to date" },
-  { value: "40+", label: "Countries where events have run" },
-  { value: "< 3 sec", label: "Average gate scan time" },
+  { value: "Digital", label: "Pass creation and distribution" },
+  { value: "Real-time", label: "Attendance tracking and analytics" },
+  { value: "QR", label: "Instant credential verification" },
+  { value: "Multi-event", label: "Manage events from one dashboard" },
 ];

@@ -9,14 +9,14 @@ export default function AboutHero() {
   return (
     <section className="relative bg-black overflow-hidden">
       <div className="mx-auto px-4 pt-25 pb-20 md:px-6 2xl:px-24 flex flex-col lg:flex-row gap-10 lg:gap-16 items-center justify-between">
-        <div className="max-w-190">
+        <div className="max-w-full">
           <div className="mb-7">
             <SectionLabel text="About Liinke" />
           </div>
-          <h1 className="font-extrabold leading-[1.05] tracking-[-0.04em] text-white mb-8 text-[clamp(2.8rem,6vw,5.5rem)] font-['Plus_Jakarta_Sans',sans-serif]">
+          <h1 className="font-extrabold leading-[1.05] tracking-[-0.04em] text-white mb-8 text-[clamp(2.8rem,6vw,5.5rem)]">
             We built the infrastructure that event organizers never had. ✳
           </h1>
-          <p className="text-[1.1rem] leading-[1.75] text-white/50 max-w-150 mb-12 font-['Plus_Jakarta_Sans',sans-serif]">
+          <p className="text-[1.1rem] leading-[1.75] text-white/50 max-w-150 mb-12">
             Liinke exists because the access control layer of event management
             has always been broken — and everyone accepted it as normal. We didn
             {"'"}t.

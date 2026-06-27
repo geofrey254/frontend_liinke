@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FiArrowRight, FiPlay } from "react-icons/fi";
+import { FaStarOfLife } from "react-icons/fa";
 
 // component imports
 import DashboardCard from "./cards/DashboardCard";
@@ -9,8 +10,8 @@ import CheckInsCard from "./cards/CheckInsCard";
 
 export default function HeroSection() {
   return (
-    <section className="bg-white  px-4 md:px-6 2xl:px-24 py-20 md:py-24 flex items-center">
-      <div className="mx-auto px-7 pb-20 w-full">
+    <section className="bg-white px-4 md:px-6 2xl:px-24 py-12 md:py-24 flex items-center">
+      <div className="mx-auto pb-2 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Left: copy */}
           <div>
@@ -23,7 +24,8 @@ export default function HeroSection() {
 
             {/* Headline */}
             <h1 className="font-jakarta font-extrabold text-[clamp(2.4rem,4.5vw,3.8rem)] leading-[1.1] tracking-[-0.03em] text-[#0a0a0a] mb-5">
-              The Complete Guest Operations Platform ✳
+              The Complete Guest Operations Platform{" "}
+              <FaStarOfLife className="inline-block w-8 h-8 relative -top-[0.125rem]" />
             </h1>
 
             {/* Subtext */}

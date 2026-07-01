@@ -8,7 +8,7 @@ import { stats } from "@/data/about";
 export default function AboutHero() {
   return (
     <section className="relative bg-black overflow-hidden">
-      <div className="mx-auto px-4 pt-25 pb-20 md:px-6 2xl:px-24 flex flex-col lg:flex-row gap-10 lg:gap-16 items-center justify-between">
+      <div className="mx-auto px-4 pt-12 pb-20 md:px-6 2xl:px-24 flex flex-col lg:flex-row gap-10 lg:gap-16 items-center justify-between">
         <div className="max-w-full">
           <div className="mb-7">
             <SectionLabel text="About Liinke" />
@@ -40,7 +40,7 @@ export default function AboutHero() {
 
       {/* Stats bar at bottom of hero */}
       <div className="border-t border-white/[0.07]">
-        <div className="mx-auto grid grid-cols-4 about-stats-bar py-6 px-4 md:px-6 2xl:px-24">
+        <div className="mx-auto grid grid-cols-2 md:grid-cols-4 about-stats-bar py-6 md:px-6 2xl:px-24">
           {stats.map((s, i) => (
             <div
               key={i}

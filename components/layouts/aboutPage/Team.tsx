@@ -2,7 +2,7 @@ import { team } from "@/data/about";
 
 export default function TeamSection() {
   return (
-    <section className="bg-teal-600 px-4 md:px-6 2xl:px-24 py-20">
+    <section className="bg-teal-600 px-4 md:px-6 2xl:px-24 py-12">
       <div className="mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end mb-14">
           <div>

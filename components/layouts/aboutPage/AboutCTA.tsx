@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function AboutCTA({ logo }: { logo: string }) {
   return (
     <section className="bg-[#0a0a0a] px-4 md:px-6 2xl:px-24">
-      <div className="mx-auto px-7 py-[120px]">
+      <div className="mx-auto px-7 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-[80px] lg:gap-[80px] gap-y-10 items-center">
           <div>
             <div className="mb-5">

@@ -24,8 +24,8 @@ export default function IndustriesHero() {
   ];
 
   return (
-    <section className="bg-neutral-950 pt-[68px] px-4 md:px-6 2xl:px-24">
-      <div className="mx-auto px-7 pt-24 pb-20">
+    <section className="bg-neutral-950 pt-12 px-4 md:px-6 2xl:px-24">
+      <div className="mx-auto px-7 pb-20">
         <div className="max-w-full">
           <div className="mb-6">
             <SectionLabel text="Industries" />

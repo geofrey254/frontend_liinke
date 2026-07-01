@@ -3,11 +3,11 @@ import { values } from "@/data/about";
 
 export default function ValuesSection() {
   return (
-    <section className="bg-white px-4 md:px-6 2xl:px-24 py-20">
+    <section className="bg-white px-4 md:px-6 2xl:px-24 py-12">
       <div className="mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-[80px] items-start">
           {/* Left: sticky label */}
-          <div className="sticky top-[90px]">
+          <div className="top-[90px]">
             <div className="mb-4">
               <SectionLabel text="Our Values" />
             </div>

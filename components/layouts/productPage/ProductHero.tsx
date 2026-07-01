@@ -11,8 +11,8 @@ export default function ProductHero() {
   ];
 
   return (
-    <section className="bg-black pt-[68px]">
-      <div className="max-w-[1200px] mx-auto px-7 pt-20 pb-16">
+    <section className="bg-black pt-12">
+      <div className="max-w-[1200px] mx-auto px-7 pb-16">
         <div className="text-center max-w-[680px] mx-auto mb-16">
           <div className="mb-5">
             <Label text="Liinke Platform" />

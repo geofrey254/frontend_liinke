@@ -47,7 +47,7 @@ export default function HeroSection() {
                 href="#"
                 className="font-jakarta bg-[#1e9579] hover:bg-[#197e65] text-white px-7 py-3 rounded-full text-[0.9rem] font-semibold inline-flex items-center gap-2 transition-colors duration-150"
               >
-                <span className="w-[18px] h-[18px] rounded-full bg-white/25 inline-flex items-center justify-center">
+                <span className="w-4.5 h-4.5 rounded-full bg-white/25 inline-flex items-center justify-center">
                   <FiPlay className="w-2.5 h-2.5 fill-white text-white" />
                 </span>
                 Book a Demo
@@ -64,13 +64,13 @@ export default function HeroSection() {
           </div>
 
           {/* Right: stacked product cards */}
-          <div className="relative h-[460px] hidden lg:block">
+          <div className="relative h-115 hidden lg:block">
             {/* Main dashboard card */}
-            <div className="absolute top-0 right-0 w-[88%] z-[2]">
+            <div className="absolute top-0 right-0 w-[88%] z-2">
               <DashboardCard />
             </div>
             {/* Check-ins card — overlapping bottom-left */}
-            <div className="absolute -bottom-4 2xl:-bottom-8 left-0 w-[64%] z-[3]">
+            <div className="absolute -bottom-4 2xl:-bottom-8 left-0 w-[64%] z-3">
               <CheckInsCard />
             </div>
           </div>

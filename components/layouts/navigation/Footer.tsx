@@ -37,7 +37,6 @@ export default function Footer() {
         { name: "Privacy Policy", href: "/legal/privacy" },
         { name: "Cookie Policy", href: "/legal/cookies" },
         { name: "Trust Center", href: "/trust" },
-        { name: "Transparency Report", href: "/transparency" },
         { name: "Data Protection & Compliance", href: "/compliance" },
       ],
     },

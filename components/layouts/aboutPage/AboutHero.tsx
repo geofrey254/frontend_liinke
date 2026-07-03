@@ -8,15 +8,15 @@ import { stats } from "@/data/about";
 export default function AboutHero() {
   return (
     <section className="relative bg-black overflow-hidden">
-      <div className="mx-auto px-4 pt-12 pb-20 md:px-6 2xl:px-24 flex flex-col lg:flex-row gap-10 lg:gap-16 items-center justify-between">
+      <div className="mx-auto px-4 pt-12 pb-24 md:px-6 2xl:px-24 flex flex-col lg:flex-row gap-16 items-center justify-between">
         <div className="max-w-full">
-          <div className="mb-7">
+          <div className="mb-6">
             <SectionLabel text="About Liinke" />
           </div>
-          <h1 className="font-extrabold leading-[1.05] tracking-[-0.04em] text-white mb-8 text-[clamp(2.8rem,6vw,5.5rem)]">
+          <h1 className="font-extrabold leading-[1.05] tracking-[-0.04em] text-white mb-7 text-[clamp(2.8rem,6vw,5rem)]">
             We built the infrastructure that event organizers never had. ✳
           </h1>
-          <p className="text-[1.1rem] leading-[1.75] text-white/50 max-w-150 mb-12">
+          <p className="text-[1.05rem] leading-[1.75] text-white/50 max-w-150 mb-10">
             Liinke exists because the access control layer of event management
             has always been broken — and everyone accepted it as normal. We didn
             {"'"}t.
@@ -40,11 +40,11 @@ export default function AboutHero() {
 
       {/* Stats bar at bottom of hero */}
       <div className="border-t border-white/[0.07]">
-        <div className="mx-auto grid grid-cols-2 md:grid-cols-4 about-stats-bar py-6 md:px-6 2xl:px-24">
+        <div className="mx-auto grid grid-cols-2 md:grid-cols-4 about-stats-bar py-8 md:px-6 2xl:px-24">
           {stats.map((s, i) => (
             <div
               key={i}
-              className={`px-7 py-9 font-['Plus_Jakarta_Sans',sans-serif] ${
+              className={`px-6 py-8 font-['Plus_Jakarta_Sans',sans-serif] ${
                 i < stats.length - 1 ? "border-r border-white/[0.07]" : ""
               }`}
             >

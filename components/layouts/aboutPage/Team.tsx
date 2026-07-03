@@ -2,9 +2,9 @@ import { team } from "@/data/about";
 
 export default function TeamSection() {
   return (
-    <section className="bg-teal-600 px-4 md:px-6 2xl:px-24 py-12">
+    <section className="bg-teal-600 px-4 md:px-6 2xl:px-24 py-24">
       <div className="mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end mb-14">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-end mb-12">
           <div>
             <div className="mb-4">
               <span className="font-['Plus_Jakarta_Sans',sans-serif] text-[0.72rem] font-[700] text-white/60 tracking-[0.1em] uppercase">
@@ -15,7 +15,7 @@ export default function TeamSection() {
               Built by people who{"'"}ve been at the gate.
             </h2>
           </div>
-          <p className="font-['Plus_Jakarta_Sans',sans-serif] text-[0.95rem] leading-[1.7] text-white/60 max-w-[380px] justify-self-start">
+          <p className="font-['Plus_Jakarta_Sans',sans-serif] text-[0.9rem] leading-[1.7] text-white/60 max-w-[380px] justify-self-start">
             Every person on this team has experienced the problem Liinke solves
             — in operations, engineering, or on the event floor.
           </p>
@@ -39,7 +39,7 @@ export default function TeamSection() {
               <div className="font-['Plus_Jakarta_Sans',sans-serif] text-[0.75rem] font-[600] text-white/70 mb-3.5 tracking-[0.02em]">
                 {t.role}
               </div>
-              <p className="font-['Plus_Jakarta_Sans',sans-serif] text-[0.82rem] leading-[1.65] text-white/60">
+              <p className="font-['Plus_Jakarta_Sans',sans-serif] text-[0.85rem] leading-[1.65] text-white/60">
                 {t.bio}
               </p>
             </div>

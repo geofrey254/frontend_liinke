@@ -28,7 +28,7 @@ export default function ModuleSection({
         {headline}
       </SectionHeading>
       <p
-        className={`font-sans text-[0.975rem] leading-[1.75] mb-7 ${
+        className={`font-sans text-[0.95rem] leading-[1.75] mb-7 ${
           dark ? "text-white/40" : "text-black/50"
         }`}
       >
@@ -44,10 +44,10 @@ export default function ModuleSection({
 
   return (
     <section
-      className={`${dark ? "bg-black" : dark === false ? "" : "bg-[#f8f8f8]"} py-[100px] px-7`}
+      className={`${dark ? "bg-black" : dark === false ? "" : "bg-[#f8f8f8]"} py-24 px-4 md:px-6 2xl:px-24`}
     >
-      <div className="max-w-[1200px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-[72px] items-center">
+      <div className="mx-auto px-7">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           {flip ? (
             <>
               {mockup}

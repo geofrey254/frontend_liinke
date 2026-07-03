@@ -2,12 +2,12 @@ import SectionLabel from "./SectionLabel";
 
 export default function MissionSection() {
   return (
-    <section className="bg-[#f8f8f8] px-4 md:px-6 2xl:px-24 py-20">
+    <section className="bg-[#f8f8f8] px-4 md:px-6 2xl:px-24 py-24">
       <div className="mx-auto">
-        <div className="mb-14">
+        <div className="mb-12">
           <SectionLabel text="Mission & Vision" />
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {[
             {
               label: "Mission",
@@ -22,28 +22,28 @@ export default function MissionSection() {
           ].map((item, i) => (
             <div
               key={i}
-              className={`rounded-3xl px-10 py-12 cursor-default transition-transform duration-200 hover:-translate-y-[3px] border ${
+              className={`rounded-3xl px-8 py-10 cursor-default transition-transform duration-200 hover:-translate-y-[3px] border ${
                 i === 0
                   ? "bg-[#1e9579] border-[#1e9579]"
                   : "bg-white border-[#ebebeb]"
               }`}
             >
               <div
-                className={`font-['Plus_Jakarta_Sans',sans-serif] text-[0.72rem] font-[700] tracking-[0.1em] uppercase mb-5 ${
+                className={`font-['Plus_Jakarta_Sans',sans-serif] text-[0.72rem] font-[700] tracking-[0.1em] uppercase mb-4 ${
                   i === 0 ? "text-white/60" : "text-[#1e9579]"
                 }`}
               >
                 {item.label}
               </div>
               <h3
-                className={`font-['Plus_Jakarta_Sans',sans-serif] text-[clamp(1.3rem,2.5vw,1.8rem)] font-[800] leading-[1.2] tracking-[-0.02em] mb-5 ${
+                className={`font-['Plus_Jakarta_Sans',sans-serif] text-[clamp(1.3rem,2.5vw,1.8rem)] font-[800] leading-[1.2] tracking-[-0.02em] mb-4 ${
                   i === 0 ? "text-white" : "text-[#0a0a0a]"
                 }`}
               >
                 {item.headline}
               </h3>
               <p
-                className={`font-['Plus_Jakarta_Sans',sans-serif] text-[0.925rem] leading-[1.75] ${
+                className={`font-['Plus_Jakarta_Sans',sans-serif] text-[0.9rem] leading-[1.75] ${
                   i === 0 ? "text-white/75" : "text-[#0a0a0a]/55"
                 }`}
               >

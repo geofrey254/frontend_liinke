@@ -63,25 +63,25 @@ export default function PricingSection() {
   ];
 
   return (
-    <section id="pricing" className="bg-[#f8f8f8] py-[100px] px-7">
-      <div className="max-w-[1200px] mx-auto">
-        <div className="text-center max-w-[520px] mx-auto mb-16">
-          <div className="mb-4">
+    <section id="pricing" className="bg-white py-24 px-4 md:px-6 2xl:px-24">
+      <div className="mx-auto">
+        <div className="max-w-145 mb-12">
+          <div className="mb-3.5">
             <Label text="Pricing" />
           </div>
-          <SectionHeading className="mb-4">
+          <SectionHeading className="mb-5">
             Simple, transparent pricing
           </SectionHeading>
-          <p className="font-sans text-[0.95rem] leading-[1.7] text-black/50">
+          <p className="text-base leading-[1.7] text-neutral-950/55">
             Start free. Scale when you need to. No hidden fees.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-[440px] md:max-w-none mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-110 md:max-w-none">
           {tiers.map((tier, i) => (
             <div
               key={i}
-              className={`rounded-[24px] p-9 relative cursor-default transition-transform duration-200 hover:-translate-y-1 ${
+              className={`rounded-[24px] p-8 lg:p-9 relative cursor-default transition-transform duration-200 hover:-translate-y-1 ${
                 tier.featured
                   ? "bg-teal-600 border border-teal-600"
                   : "bg-white border border-[#ebebeb]"
@@ -94,14 +94,14 @@ export default function PricingSection() {
               )}
 
               <div
-                className={`font-sans text-[0.72rem] font-bold tracking-[0.1em] uppercase mb-4 ${
+                className={`font-sans text-[0.72rem] font-bold tracking-widest uppercase mb-3.5 ${
                   tier.featured ? "text-white/70" : "text-teal-600"
                 }`}
               >
                 {tier.name}
               </div>
 
-              <div className="mb-1.5">
+              <div className="mb-2">
                 <span
                   className={`font-sans text-[clamp(2rem,4vw,2.8rem)] font-extrabold tracking-[-0.04em] leading-none ${
                     tier.featured ? "text-white" : "text-black"
@@ -129,7 +129,7 @@ export default function PricingSection() {
               )}
 
               <p
-                className={`font-sans text-[0.85rem] leading-[1.6] mb-7 ${
+                className={`font-sans text-[0.9rem] leading-[1.7] mb-7 ${
                   tier.featured ? "text-white/65" : "text-black/50"
                 }`}
               >
@@ -159,7 +159,7 @@ export default function PricingSection() {
                       />
                     </div>
                     <span
-                      className={`font-sans text-[0.82rem] font-medium leading-[1.45] ${
+                      className={`font-sans text-[0.84rem] font-medium leading-normal ${
                         tier.featured ? "text-white/80" : "text-black/65"
                       }`}
                     >
@@ -171,7 +171,7 @@ export default function PricingSection() {
 
               <a
                 href={tier.ctaLink}
-                className={`block text-center font-sans text-[0.9rem] font-bold no-underline py-[13px] rounded-full transition-opacity duration-150 hover:opacity-88 ${
+                className={`block text-center font-sans text-[0.9rem] font-bold no-underline py-3.25 rounded-full transition-opacity duration-150 hover:opacity-88 ${
                   tier.featured
                     ? "bg-white text-teal-600"
                     : "bg-teal-600 text-white"
@@ -183,8 +183,8 @@ export default function PricingSection() {
           ))}
         </div>
 
-        <div className="mt-7 text-center">
-          <p className="font-sans text-[0.85rem] text-black/50">
+        <div className="mt-8 text-center max-w-190 mx-auto">
+          <p className="text-[0.9rem] text-neutral-950/50 leading-[1.7]">
             All plans include unlimited gates, unlimited scanners, and no
             per-scan fees.
             <a

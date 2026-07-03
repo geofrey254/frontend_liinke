@@ -9,44 +9,42 @@ import { FaFacebookF } from "react-icons/fa";
 export default function Footer() {
   const footerLinks = [
     {
+      title: "Product",
+      links: [
+        { name: "Product Overview", href: "/product" },
+        { name: "Features", href: "/#product" },
+        { name: "Pricing", href: "/pricing" },
+        { name: "How It Works", href: "/product" },
+      ],
+    },
+    {
+      title: "Industries",
+      links: [
+        { name: "Conferences & Summits", href: "/industries#conferences" },
+        { name: "Corporate Events", href: "/industries#corporate" },
+        {
+          name: "Universities & Graduations",
+          href: "/industries#universities",
+        },
+        { name: "Government & NGO Events", href: "/industries#governments" },
+      ],
+    },
+    {
       title: "Company",
       links: [
         { name: "About Liinke", href: "/about" },
-        { name: "What's New", href: "/updates" },
-        { name: "Press", href: "/press" },
-        { name: "Careers", href: "/careers" },
-        { name: "Partners", href: "/partners" },
-        { name: "Contact", href: "/contact" },
+        { name: "Book a Demo", href: "mailto:sales@liinke.io" },
+        { name: "Start Free", href: "/signup" },
+        { name: "Contact Support", href: "/support" },
       ],
     },
     {
-      title: "Resources",
-      links: [
-        { name: "Documentation", href: "/docs" },
-        { name: "Help Center", href: "/help" },
-        { name: "Getting Started", href: "/getting-started" },
-        { name: "Best Practices", href: "/best-practices" },
-        { name: "Case Studies", href: "/case-studies" },
-        { name: "Product Updates", href: "/updates" },
-      ],
-    },
-    {
-      title: "Trust & Legal",
+      title: "Legal",
       links: [
         { name: "Terms of Service", href: "/legal/terms" },
         { name: "Privacy Policy", href: "/legal/privacy" },
         { name: "Cookie Policy", href: "/legal/cookies" },
         { name: "Trust Center", href: "/trust" },
-        { name: "Data Protection & Compliance", href: "/compliance" },
-      ],
-    },
-    {
-      title: "Support",
-      links: [
-        { name: "Help Topics", href: "/help" },
-        { name: "FAQs", href: "/faqs" },
-        { name: "Report an Issue", href: "/report" },
-        { name: "Contact Support", href: "/support" },
       ],
     },
   ];
@@ -79,9 +77,10 @@ export default function Footer() {
                   />
                 </Link>
                 <p className="text-slate-600 leading-relaxed text-sm md:text-base max-w-sm">
-                  Enterprise-grade guest management software for events at any
-                  scale. From access control to analytics, Liinke gives you
-                  complete control over your guest operations.
+                  The complete guest operations platform for events at any
+                  scale. From graduations to government summits, Liinke helps
+                  teams create secure passes, control access, and track
+                  attendance in real time.
                 </p>
                 {/* Social Links */}
                 <div className="flex gap-3">

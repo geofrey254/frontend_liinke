@@ -37,7 +37,7 @@ export default function Navbar() {
     },
 
     { name: "Industries", href: "/industries" },
-    { name: "Pricing", href: "/" },
+    { name: "Pricing", href: "/pricing" },
   ];
 
   return (

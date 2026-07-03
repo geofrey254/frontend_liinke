@@ -28,14 +28,16 @@ export default function Navbar() {
       href: "/product",
     },
     {
-      name: "Solutions",
+      name: "Resources",
       subLinks: [
-        { name: "HR & Onboarding", href: "/solutions/hr" },
-        { name: "Enterprise Identity", href: "/solutions/enterprise" },
+        { name: "Blog", href: "/blog" },
+        { name: "Case Studies", href: "/case-studies" },
+        { name: "Guides", href: "/guides" },
       ],
     },
+
     { name: "Industries", href: "/industries" },
-    { name: "Pricing", href: "/pricing" },
+    { name: "Pricing", href: "/" },
   ];
 
   return (

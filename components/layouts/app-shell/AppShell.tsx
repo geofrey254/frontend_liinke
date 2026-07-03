@@ -1,0 +1,89 @@
+import Link from "next/link";
+import {
+  LayoutDashboard,
+  CalendarDays,
+  Users,
+  BarChart3,
+  CreditCard,
+  Settings,
+  LogOut,
+} from "lucide-react";
+
+const navItems = [
+  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+  { name: "Events", href: "/events", icon: CalendarDays },
+  { name: "Guests", href: "/guests", icon: Users },
+  { name: "Team", href: "/team", icon: Users },
+  { name: "Analytics", href: "/analytics", icon: BarChart3 },
+  { name: "Billing", href: "/billing", icon: CreditCard },
+  { name: "Settings", href: "/settings", icon: Settings },
+];
+
+export default function AppShell({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <div className="min-h-screen bg-[#f8f8f8] text-black lg:grid lg:grid-cols-[280px_1fr]">
+      <aside className="hidden border-r border-black/10 bg-white px-5 py-6 lg:flex lg:flex-col">
+        <Link href="/dashboard" className="mb-10 inline-flex w-fit">
+          <span className="text-[0.72rem] font-bold tracking-widest text-teal-600 uppercase">
+            Liinke App
+          </span>
+        </Link>
+
+        <nav className="flex flex-col gap-1">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                className="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-black/60 transition-colors hover:bg-black/5 hover:text-black"
+              >
+                <Icon className="h-4 w-4" />
+                {item.name}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="mt-auto rounded-2xl border border-black/10 bg-[#f8f8f8] p-4">
+          <p className="text-sm font-semibold text-black mb-1">Workspace</p>
+          <p className="text-xs leading-[1.6] text-black/55">
+            Event operations dashboard scaffold.
+          </p>
+        </div>
+      </aside>
+
+      <div className="flex min-h-screen flex-col">
+        <header className="flex items-center justify-between border-b border-black/10 bg-white px-4 py-4 md:px-6">
+          <div>
+            <p className="text-[0.72rem] font-bold tracking-widest text-teal-600 uppercase">
+              SaaS App
+            </p>
+            <h1 className="text-lg font-bold text-black">Liinke Dashboard</h1>
+          </div>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/settings"
+              className="hidden rounded-full border border-black/10 px-4 py-2 text-sm font-medium text-black/70 hover:bg-black/5 md:inline-flex"
+            >
+              Settings
+            </Link>
+            <Link
+              href="/logout"
+              className="inline-flex items-center gap-2 rounded-full bg-black px-4 py-2 text-sm font-semibold text-white hover:bg-black/80"
+            >
+              <LogOut className="h-4 w-4" />
+              Logout
+            </Link>
+          </div>
+        </header>
+
+        <main className="flex-1 px-4 py-6 md:px-6 lg:px-8">{children}</main>
+      </div>
+    </div>
+  );
+}

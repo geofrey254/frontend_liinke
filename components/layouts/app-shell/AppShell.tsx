@@ -8,6 +8,7 @@ import {
   Settings,
   LogOut,
 } from "lucide-react";
+import Image from "next/image";
 
 const navItems = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -28,9 +29,13 @@ export default function AppShell({
     <div className="min-h-screen bg-[#f8f8f8] text-black lg:grid lg:grid-cols-[280px_1fr]">
       <aside className="hidden border-r border-black/10 bg-white px-5 py-6 lg:flex lg:flex-col">
         <Link href="/dashboard" className="mb-10 inline-flex w-fit">
-          <span className="text-[0.72rem] font-bold tracking-widest text-teal-600 uppercase">
-            Liinke App
-          </span>
+          <Image
+            src="/logos/cropped.png"
+            alt="Liinke Logo"
+            width={500}
+            height={500}
+            className="w-28 md:w-28"
+          />
         </Link>
 
         <nav className="flex flex-col gap-1">

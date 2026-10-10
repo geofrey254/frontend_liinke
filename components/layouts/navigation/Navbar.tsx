@@ -42,7 +42,6 @@ export default function Navbar() {
   return (
     <nav className="relative w-full px-4 md:px-6 2xl:px-24 py-4 shadow-md border-b-2 border-black bg-white z-50">
       <div className="flex justify-between items-center h-12 mx-auto gap-3">
-        {/* Logo */}
         <Link href="/" className="flex items-center">
           <Image
             src="/logos/cropped.png"
@@ -108,7 +107,6 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* Mobile Menu Button */}
         <div className="md:hidden flex items-center gap-2">
           <Link
             href="/signup"
@@ -129,7 +127,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div className="md:hidden absolute top-20.5 left-0 w-full h-[70vh] bg-white shadow-md flex flex-col justify-between py-4 z-40">
           {/* Nav Links */}
@@ -171,7 +168,6 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Mobile Auth Buttons at Bottom */}
           <div className="px-4 flex flex-col gap-3 w-full pt-3 border-t border-black/10">
             <Link
               href="/login"

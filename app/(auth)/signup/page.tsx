@@ -1,3 +1,4 @@
+import SignUpForm from "@/components/forms/SignUpForm";
 import Link from "next/link";
 
 export default function SignupPage() {
@@ -15,45 +16,7 @@ export default function SignupPage() {
         </p>
       </div>
 
-      <form className="space-y-4">
-        <label className="block">
-          <span className="mb-2 block text-sm font-medium text-black/70">
-            Full name
-          </span>
-          <input
-            type="text"
-            placeholder="Jane Doe"
-            className="w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm outline-none transition focus:border-teal-600"
-          />
-        </label>
-        <label className="block">
-          <span className="mb-2 block text-sm font-medium text-black/70">
-            Work email
-          </span>
-          <input
-            type="email"
-            placeholder="jane@company.com"
-            className="w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm outline-none transition focus:border-teal-600"
-          />
-        </label>
-        <label className="block">
-          <span className="mb-2 block text-sm font-medium text-black/70">
-            Password
-          </span>
-          <input
-            type="password"
-            placeholder="Create a password"
-            className="w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm outline-none transition focus:border-teal-600"
-          />
-        </label>
-
-        <button
-          type="submit"
-          className="w-full rounded-full bg-black px-5 py-3 text-sm font-semibold text-white hover:bg-black/80"
-        >
-          Create account
-        </button>
-      </form>
+      <SignUpForm />
 
       <p className="mt-8 text-sm text-black/55">
         Already have an account?{" "}

@@ -7,7 +7,7 @@ export default function ValuesSection() {
       <div className="mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-16 items-start">
           {/* Left: sticky label */}
-          <div className="top-[90px]">
+          <div className="top-22.5">
             <div className="mb-4">
               <SectionLabel text="Our Values" />
             </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+
 import {
   LayoutDashboard,
   CalendarDays,
@@ -8,6 +9,7 @@ import {
   Settings,
   LogOut,
 } from "lucide-react";
+
 import Image from "next/image";
 
 const navItems = [

@@ -3,9 +3,9 @@ import Image from "next/image";
 import { FiCheckCircle } from "react-icons/fi";
 
 const highlights = [
-  "Keep the public site separate from the app shell",
-  "Add login, signup, and password reset flows here",
-  "Reuse the same design language across onboarding screens",
+  "Create and distribute event passes at scale",
+  "Manage guest access, accreditation, and entry rules",
+  "Track check-ins and attendance across your events",
 ];
 
 export default function AuthShell({
@@ -26,26 +26,31 @@ export default function AuthShell({
               className="w-32"
             />
           </Link>
+
           <div className="max-w-[560px]">
             <p className="text-[0.72rem] font-bold tracking-widest text-teal-600 uppercase mb-5">
-              Liinke SaaS
+              Event Access & Operations
             </p>
+
             <h1 className="text-[clamp(2.8rem,5vw,4.8rem)] font-extrabold leading-[1.05] tracking-[-0.04em] text-black mb-6">
-              Secure guest operations for teams that need control.
+              Every guest. Every gate. Under control.
             </h1>
+
             <p className="text-[1rem] leading-[1.75] text-black/55 mb-8 max-w-[520px]">
-              This app shell is where authentication, onboarding, dashboards,
-              billing, and team management live once you start building the SaaS
-              side of Liinke.
+              Liinke brings guest management, secure event passes, and
+              attendance tracking into one platform. Give your team the tools to
+              coordinate access and run events with greater control, from
+              invitation to check-in.
             </p>
           </div>
+
           <div className="flex flex-col gap-3">
             {highlights.map((item) => (
               <div
                 key={item}
                 className="flex items-start gap-3 rounded-2xl border border-black/10 bg-white px-4 py-3"
               >
-                <FiCheckCircle className="mt-0.5 text-teal-600" />
+                <FiCheckCircle className="mt-0.5 shrink-0 text-teal-600" />
                 <span className="text-sm leading-[1.6] text-black/60">
                   {item}
                 </span>

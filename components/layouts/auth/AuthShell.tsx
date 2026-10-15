@@ -15,7 +15,7 @@ export default function AuthShell({
 }>) {
   return (
     <main className="min-h-screen bg-[#f8f8f8] px-4 py-10 md:px-6 md:py-14 2xl:px-24">
-      <div className="mx-auto grid max-w-[1200px] items-center gap-12 lg:grid-cols-[1fr_0.95fr]">
+      <div className="mx-auto grid max-w-300 items-center gap-12 lg:grid-cols-[1fr_0.95fr]">
         <section className="hidden lg:flex flex-col gap-6 pr-8">
           <Link href="/" className="inline-flex items-center w-fit">
             <Image
@@ -27,7 +27,7 @@ export default function AuthShell({
             />
           </Link>
 
-          <div className="max-w-[560px]">
+          <div className="max-w-140">
             <p className="text-[0.72rem] font-bold tracking-widest text-teal-600 uppercase mb-5">
               Event Access & Operations
             </p>
@@ -36,7 +36,7 @@ export default function AuthShell({
               Every guest. Every gate. Under control.
             </h1>
 
-            <p className="text-[1rem] leading-[1.75] text-black/55 mb-8 max-w-[520px]">
+            <p className="text-[1rem] leading-[1.75] text-black/55 mb-8 max-w-130">
               Liinke brings guest management, secure event passes, and
               attendance tracking into one platform. Give your team the tools to
               coordinate access and run events with greater control, from
@@ -60,7 +60,7 @@ export default function AuthShell({
         </section>
 
         <section className="w-full">
-          <div className="mx-auto w-full max-w-[520px] rounded-[28px] border border-black/10 bg-white p-6 shadow-[0_18px_50px_-28px_rgba(0,0,0,0.35)] md:p-8">
+          <div className="mx-auto w-full max-w-130 rounded-[28px] border border-black/10 bg-white p-6 shadow-[0_18px_50px_-28px_rgba(0,0,0,0.35)] md:p-8">
             {children}
           </div>
         </section>

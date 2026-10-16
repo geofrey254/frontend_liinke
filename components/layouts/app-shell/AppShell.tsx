@@ -1,4 +1,8 @@
+"use client";
 import Link from "next/link";
+
+import { signOut } from "next-auth/react";
+import { usePathname } from "next/navigation";
 
 import {
   LayoutDashboard,
@@ -27,6 +31,8 @@ export default function AppShell({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const pathname = usePathname();
+
   return (
     <div className="min-h-screen bg-[#f8f8f8] text-black lg:grid lg:grid-cols-[280px_1fr]">
       <aside className="hidden border-r border-black/10 bg-white px-5 py-6 lg:flex lg:flex-col">
@@ -47,7 +53,11 @@ export default function AppShell({
               <Link
                 key={item.name}
                 href={item.href}
-                className="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-black/60 transition-colors hover:bg-black/5 hover:text-black"
+                className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${
+                  pathname === item.href
+                    ? "bg-teal-50 text-teal-700"
+                    : "text-black/60 hover:bg-black/5 hover:text-black"
+                }`}
               >
                 <Icon className="h-4 w-4" />
                 {item.name}
@@ -79,13 +89,13 @@ export default function AppShell({
             >
               Settings
             </Link>
-            <Link
-              href="/logout"
+            <button
+              onClick={() => signOut({ callbackUrl: "/login" })}
               className="inline-flex items-center gap-2 rounded-full bg-black px-4 py-2 text-sm font-semibold text-white hover:bg-black/80"
             >
               <LogOut className="h-4 w-4" />
               Logout
-            </Link>
+            </button>
           </div>
         </header>
 

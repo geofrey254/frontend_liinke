@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SignInForm from "@/components/forms/SignInForm";
 
 export default function LoginPage() {
   return (
@@ -14,41 +15,7 @@ export default function LoginPage() {
           Log in to manage events, guests, scans, and reporting.
         </p>
       </div>
-
-      <form className="space-y-4">
-        <label className="block">
-          <span className="mb-2 block text-sm font-medium text-black/70">
-            Email
-          </span>
-          <input
-            type="email"
-            placeholder="you@company.com"
-            className="w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm outline-none transition focus:border-teal-600"
-          />
-        </label>
-        <label className="block">
-          <span className="mb-2 block text-sm font-medium text-black/70">
-            Password
-          </span>
-          <input
-            type="password"
-            placeholder="••••••••"
-            className="w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm outline-none transition focus:border-teal-600"
-          />
-        </label>
-
-        <div className="flex items-center justify-between gap-3">
-          <Link href="/forgot-password" className="text-sm text-teal-600">
-            Forgot password?
-          </Link>
-          <button
-            type="submit"
-            className="rounded-full bg-teal-600 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-700"
-          >
-            Log in
-          </button>
-        </div>
-      </form>
+      <SignInForm />
 
       <p className="mt-8 text-sm text-black/55">
         New to Liinke?{" "}

@@ -14,18 +14,17 @@ export const authOptions: NextAuthOptions = {
         const parsed = SignInFormSchema.safeParse(credentials);
 
         if (!parsed.success) {
-          console.error("Invalid sign-in form data");
           return null;
         }
 
-        const backendUrl = process.env.BACKEND_API_URL?.replace(/\/$/, "");
+        const backendUrl = process.env.BACKEND_API_URL?.replace(/\/+$/, "");
 
         if (!backendUrl) {
           throw new Error("BACKEND_API_URL is not configured");
         }
 
         try {
-          // Step 1: Authenticate with FastAPI
+          // 1. Authenticate with FastAPI
           const loginResponse = await fetch(`${backendUrl}/login`, {
             method: "POST",
             headers: {
@@ -36,7 +35,6 @@ export const authOptions: NextAuthOptions = {
           });
 
           if (!loginResponse.ok) {
-            console.error("Backend login failed:", loginResponse.status);
             return null;
           }
 
@@ -46,13 +44,11 @@ export const authOptions: NextAuthOptions = {
             typeof tokenData.access_token !== "string" ||
             !tokenData.access_token
           ) {
-            console.error("Login response did not contain an access token");
             return null;
           }
 
-          // Step 2: Retrieve the authenticated user's profile
+          // 2. Fetch the authenticated user's profile
           const profileResponse = await fetch(`${backendUrl}/users/me`, {
-            method: "GET",
             headers: {
               Authorization: `Bearer ${tokenData.access_token}`,
             },
@@ -60,26 +56,16 @@ export const authOptions: NextAuthOptions = {
           });
 
           if (!profileResponse.ok) {
-            console.error(
-              "Failed to retrieve user profile:",
-              profileResponse.status,
-            );
             return null;
           }
 
           const profile = await profileResponse.json();
 
-          console.log("Profile retrieved:", {
-            id: profile.id,
-            email: profile.email,
-          });
-
-          // Step 3: Return the user NextAuth requires
           if (profile.id == null) {
-            console.error("User profile is missing an ID");
             return null;
           }
 
+          // 3. Return the user and FastAPI access token to NextAuth
           return {
             id: String(profile.id),
             name: profile.full_name ?? profile.name ?? null,
@@ -96,6 +82,25 @@ export const authOptions: NextAuthOptions = {
 
   session: {
     strategy: "jwt",
+  },
+
+  callbacks: {
+    // Persist the FastAPI access token inside NextAuth's JWT
+    async jwt({ token, user }) {
+      if (user) {
+        token.accessToken = (
+          user as typeof user & { accessToken: string }
+        ).accessToken;
+      }
+
+      return token;
+    },
+
+    async session({ session, token }) {
+      session.accessToken = token.accessToken as string | undefined;
+
+      return session;
+    },
   },
 
   secret: process.env.NEXTAUTH_SECRET,

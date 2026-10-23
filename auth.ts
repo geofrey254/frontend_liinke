@@ -84,6 +84,10 @@ export const authOptions: NextAuthOptions = {
     strategy: "jwt",
   },
 
+  pages: {
+    signIn: "/login",
+  },
+
   callbacks: {
     // Persist the FastAPI access token inside NextAuth's JWT
     async jwt({ token, user }) {

@@ -3,7 +3,13 @@ import { signIn } from "next-auth/react";
 import Link from "next/link";
 import { useState } from "react";
 
-export default function SignInForm() {
+type SignInFormProps = {
+  callbackUrl?: string;
+};
+
+export default function SignInForm({
+  callbackUrl = "/dashboard",
+}: SignInFormProps) {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -17,15 +23,21 @@ export default function SignInForm() {
     try {
       const result = await signIn("credentials", {
         redirect: false,
+        callbackUrl,
         email: formData.get("email") as string,
         password: formData.get("password") as string,
       });
 
       if (result?.error) {
         setError(result.error);
-      } else {
-        window.location.href = "/dashboard";
       }
+
+      if (result?.ok && result.url) {
+        window.location.href = result.url;
+        return;
+      }
+
+      setError("Unable to sign in. Please try again.");
     } catch {
       setError("An unexpected error occurred. Please try again.");
     } finally {

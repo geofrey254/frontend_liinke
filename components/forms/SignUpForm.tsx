@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { SignUpFormSchema, type SignUpFormData } from "@/lib/signup-schema";
+import {
+  SignUpFormSchema,
+  type SignUpFormData,
+} from "@/lib/schemas/signup-schema";
 import { useSignUpStore } from "@/store/signup-store";
 import { useRouter } from "next/navigation";
 

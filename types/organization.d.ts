@@ -14,3 +14,18 @@ export interface Organization {
 export interface OrganizationResponse {
   organization: Organization;
 }
+
+export interface OrganizationMembership {
+  id: number;
+  user_id: number;
+  organization_id: number;
+  role: string;
+  status: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export type CurrentOrganization = {
+  organization: Organization;
+  membership: OrganizationMembership;
+};

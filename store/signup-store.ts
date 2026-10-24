@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { SignUpFormData } from "@/lib/signup-schema";
+import type { SignUpFormData } from "@/lib/schemas/signup-schema";
 
 type SignUpState = {
   loading: boolean;

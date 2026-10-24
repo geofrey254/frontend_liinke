@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { signOut } from "next-auth/react";
 import { usePathname } from "next/navigation";
+import { useSession } from "next-auth/react";
 
 import {
   LayoutDashboard,
@@ -15,6 +16,8 @@ import {
 } from "lucide-react";
 
 import Image from "next/image";
+import DashboardSignedOut from "../dashboard/errorpages/DashboardSignedOut";
+import { useOrganization } from "../dashboard/organization-provider";
 
 const navItems = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -32,6 +35,13 @@ export default function AppShell({
   children: React.ReactNode;
 }>) {
   const pathname = usePathname();
+  const { data: session } = useSession();
+  const object = useOrganization();
+  const organizationName = object?.organization?.name || "Organization";
+
+  if (!session?.user) {
+    return <DashboardSignedOut />;
+  }
 
   return (
     <div className="min-h-screen bg-[#f8f8f8] text-black lg:grid lg:grid-cols-[280px_1fr]">
@@ -77,10 +87,7 @@ export default function AppShell({
       <div className="flex min-h-screen flex-col">
         <header className="flex items-center justify-between border-b border-black/10 bg-white px-4 py-4 md:px-6">
           <div>
-            <p className="text-[0.72rem] font-bold tracking-widest text-teal-600 uppercase">
-              SaaS App
-            </p>
-            <h1 className="text-lg font-bold text-black">Liinke Dashboard</h1>
+            <h1 className="text-lg font-bold text-black">{organizationName}</h1>
           </div>
           <div className="flex items-center gap-3">
             <Link

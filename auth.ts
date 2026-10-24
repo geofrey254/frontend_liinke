@@ -1,6 +1,6 @@
 import type { NextAuthOptions } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import { SignInFormSchema } from "@/lib/signin-schema";
+import { SignInFormSchema } from "@/lib/schemas/signin-schema";
 
 export const authOptions: NextAuthOptions = {
   providers: [

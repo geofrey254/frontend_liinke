@@ -11,32 +11,31 @@ import CheckInsCard from "./cards/CheckInsCard";
 export default function HeroSection() {
   return (
     <section className="bg-white px-4 md:px-6 2xl:px-24 py-12 md:py-24 flex items-center">
-      <div className="mx-auto pb-2 w-full">
+      <div className="mx-auto w-full max-w-[1400px]">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Left: copy */}
-          <div>
+          <div className="mx-auto w-full max-w-2xl lg:mx-0 lg:max-w-none">
+            {" "}
             {/* Category label */}
-            <div className="flex items-center gap-2 mb-6">
-              <span className="text-[0.72rem] font-bold text-[#1e9579] tracking-[0.1em] uppercase font-jakarta">
-                Liinke Product Overview
-              </span>
-            </div>
-
+            <p className="mb-3 font-jakarta text-[0.7rem] font-bold uppercase leading-snug tracking-[0.1em] text-[#1e9579] sm:text-[0.72rem]">
+              NOT JUST TICKETS. TOTAL EVENT CONTROL.
+            </p>
             {/* Headline */}
-            <h1 className="font-jakarta font-extrabold text-[clamp(2.4rem,4.5vw,3.8rem)] leading-[1.1] tracking-[-0.03em] text-[#0a0a0a] mb-5">
-              The Complete Guest Operations Platform{" "}
+            <h1 className="mb-5 text-balance text-[clamp(2.1rem,5.5vw+0.5rem,3.8rem)] font-medium leading-[1.1] tracking-[-0.03em] text-[#0a0a0a] sm:mb-6">
+              {" "}
+              Every guest. Every access point. All under control{" "}
               <FaStarOfLife className="inline-block w-8 h-8 relative -top-[0.125rem]" />
             </h1>
-
             {/* Subtext */}
-            <p className="font-jakarta text-base leading-[1.7] text-black/50 mb-9 max-w-[440px]">
-              Create, distribute, manage, and validate guest access for events
-              at any scale. From graduations to government summits, Liinke gives
-              organizations complete control.
+            <p className="mb-8 max-w-[34rem] text-[0.95rem] leading-[1.7] text-black/50 sm:mb-9 sm:text-base">
+              {" "}
+              Liinke brings guest management, secure event access, and real-time
+              attendance into one powerful platform. Create and distribute
+              passes, manage your guests, and control entry — from intimate
+              gatherings to large-scale institutional events.
             </p>
-
             {/* CTAs */}
-            <div className="flex flex-wrap gap-3 mb-12">
+            <div className="flex flex-wrap gap-3">
               <Link
                 href="#"
                 className="font-jakarta text-[#0a0a0a] border border-[#d0d0d0] px-7 py-3 rounded-full text-[0.9rem] font-semibold inline-flex items-center gap-1.5 transition-colors duration-150 hover:border-[#0a0a0a]"
@@ -53,23 +52,13 @@ export default function HeroSection() {
                 Book a Demo
               </Link>
             </div>
-
-            {/* Scroll hint */}
-            <div className="flex items-center gap-2">
-              <div className="w-px h-5 bg-black/15" />
-              <span className="font-jakarta text-[0.72rem] text-black/30 font-normal">
-                Scroll down to explore
-              </span>
-            </div>
           </div>
 
           {/* Right: stacked product cards */}
-          <div className="relative h-115 hidden lg:block">
-            {/* Main dashboard card */}
+          <div className="relative h-15 hidden lg:block">
             <div className="absolute top-0 right-0 w-[88%] z-2">
               <DashboardCard />
             </div>
-            {/* Check-ins card — overlapping bottom-left */}
             <div className="absolute -bottom-4 2xl:-bottom-8 left-0 w-[64%] z-3">
               <CheckInsCard />
             </div>

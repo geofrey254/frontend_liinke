@@ -41,6 +41,11 @@ export async function getCurrentOrganization(): Promise<CurrentOrganization> {
     throw new Error("FastAPI rejected the access token (401 Unauthorized)");
   }
 
+  // if error 500, redirect to server error page
+  if (response.status === 500) {
+    redirect("/server-error");
+  }
+
   if (!response.ok) {
     throw new Error(`Failed to fetch organization: ${response.status}`);
   }

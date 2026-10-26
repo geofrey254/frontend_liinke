@@ -42,10 +42,17 @@ export const authOptions: NextAuthOptions = {
 
           if (
             typeof tokenData.access_token !== "string" ||
-            !tokenData.access_token
+            !tokenData.access_token ||
+            typeof tokenData.refresh_token !== "string" ||
+            !tokenData.refresh_token ||
+            typeof tokenData.expires_in !== "number" ||
+            !Number.isFinite(tokenData.expires_in) ||
+            tokenData.expires_in <= 0
           ) {
             return null;
           }
+
+          const accessTokenExpires = Date.now() + tokenData.expires_in * 1000;
 
           // 2. Fetch the authenticated user's profile
           const profileResponse = await fetch(`${backendUrl}/users/me`, {
@@ -71,6 +78,8 @@ export const authOptions: NextAuthOptions = {
             name: profile.full_name ?? profile.name ?? null,
             email: profile.email ?? null,
             accessToken: tokenData.access_token,
+            refreshToken: tokenData.refresh_token,
+            accessTokenExpires,
           };
         } catch (error) {
           console.error("Authentication request failed:", error);
@@ -82,6 +91,7 @@ export const authOptions: NextAuthOptions = {
 
   session: {
     strategy: "jwt",
+    maxAge: 60 * 60, // 1 hour
   },
 
   pages: {
@@ -89,19 +99,90 @@ export const authOptions: NextAuthOptions = {
   },
 
   callbacks: {
-    // Persist the FastAPI access token inside NextAuth's JWT
     async jwt({ token, user }) {
+      // Save tokens on initial login
       if (user) {
-        token.accessToken = (
-          user as typeof user & { accessToken: string }
-        ).accessToken;
+        const authenticatedUser = user as typeof user & {
+          accessToken: string;
+          refreshToken: string;
+          accessTokenExpires: number;
+        };
+
+        token.accessToken = authenticatedUser.accessToken;
+        token.refreshToken = authenticatedUser.refreshToken;
+        token.accessTokenExpires = authenticatedUser.accessTokenExpires;
+
+        delete token.error;
+
+        return token;
       }
 
-      return token;
+      // Keep using the current access token if it is still valid.
+      // Refresh a little early to reduce expiration races.
+      const expiresAt = token.accessTokenExpires;
+
+      if (typeof expiresAt === "number" && Date.now() < expiresAt - 30_000) {
+        return token;
+      }
+
+      const backendUrl = process.env.BACKEND_API_URL?.replace(/\/+$/, "");
+
+      if (!backendUrl || typeof token.refreshToken !== "string") {
+        token.error = "RefreshAccessTokenError";
+        return token;
+      }
+
+      try {
+        const response = await fetch(`${backendUrl}/refresh`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            refresh_token: token.refreshToken,
+          }),
+          cache: "no-store",
+        });
+
+        if (!response.ok) {
+          throw new Error("Refresh request failed");
+        }
+
+        const refreshed = await response.json();
+
+        if (
+          typeof refreshed.access_token !== "string" ||
+          !refreshed.access_token ||
+          typeof refreshed.expires_in !== "number" ||
+          !Number.isFinite(refreshed.expires_in) ||
+          refreshed.expires_in <= 0
+        ) {
+          throw new Error("Invalid refresh response");
+        }
+
+        token.accessToken = refreshed.access_token;
+        token.accessTokenExpires = Date.now() + refreshed.expires_in * 1000;
+
+        delete token.error;
+
+        return token;
+      } catch (error) {
+        console.error("Access token refresh failed:", error);
+
+        token.error = "RefreshAccessTokenError";
+
+        return token;
+      }
     },
 
     async session({ session, token }) {
       session.accessToken = token.accessToken as string | undefined;
+
+      session.accessTokenExpires = token.accessTokenExpires as
+        | number
+        | undefined;
+
+      session.error = token.error as string | undefined;
 
       return session;
     },

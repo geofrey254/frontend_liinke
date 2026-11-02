@@ -4,13 +4,16 @@ import Link from "next/link";
 import { signOut } from "next-auth/react";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
+import { IoMdAdd } from "react-icons/io";
+import { GoShieldCheck } from "react-icons/go";
+import { IoQrCode } from "react-icons/io5";
+import { SlOrganization } from "react-icons/sl";
 
 import {
   LayoutDashboard,
   CalendarDays,
   Users,
   BarChart3,
-  CreditCard,
   Settings,
   LogOut,
 } from "lucide-react";
@@ -20,13 +23,33 @@ import DashboardSignedOut from "../dashboard/errorpages/DashboardSignedOut";
 import { useOrganization } from "../dashboard/organization-provider";
 
 const navItems = [
-  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { name: "Events", href: "/events", icon: CalendarDays },
-  { name: "Guests", href: "/guests", icon: Users },
-  { name: "Team", href: "/team", icon: Users },
-  { name: "Analytics", href: "/analytics", icon: BarChart3 },
-  { name: "Billing", href: "/billing", icon: CreditCard },
-  { name: "Settings", href: "/settings", icon: Settings },
+  {
+    name: "Dashboard",
+    href: "/dashboard",
+    icon: LayoutDashboard,
+    id: "dashboard",
+  },
+  {
+    name: "Events",
+    href: "/events",
+    icon: CalendarDays,
+    id: "events",
+  },
+  { name: "Guests", href: "/guests", icon: Users, id: "guests" },
+  { name: "Team", href: "/team", icon: SlOrganization, id: "team" },
+  {
+    name: "Access Control",
+    href: "/access-control",
+    icon: GoShieldCheck,
+    id: "access-control",
+  },
+  {
+    name: "Check In",
+    href: "/check-in",
+    icon: IoQrCode,
+    id: "check-in",
+  },
+  { name: "Reports", href: "/reports", icon: BarChart3, id: "reports" },
 ];
 
 export default function AppShell({
@@ -39,16 +62,23 @@ export default function AppShell({
   const object = useOrganization();
   const organizationName = object?.organization?.name || "Organization";
 
+  const orgInitials = organizationName
+    .split(" ")
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase()
+    .slice(0, 2);
+
   if (!session?.user) {
     return <DashboardSignedOut />;
   }
 
   return (
     <div className="min-h-screen bg-[#f8f8f8] text-black lg:grid lg:grid-cols-[280px_1fr]">
-      <aside className="hidden border-r border-black/10 bg-white px-5 py-6 lg:flex lg:flex-col">
+      <aside className="hidden border-r border-black/10 bg-black px-5 py-6 lg:flex lg:flex-col">
         <Link href="/dashboard" className="mb-10 inline-flex w-fit">
           <Image
-            src="/logos/cropped.png"
+            src="/logos/whitecrop.png"
             alt="Liinke Logo"
             width={500}
             height={500}
@@ -66,7 +96,7 @@ export default function AppShell({
                 className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${
                   pathname === item.href
                     ? "bg-teal-50 text-teal-700"
-                    : "text-black/60 hover:bg-black/5 hover:text-black"
+                    : "text-white hover:bg-white/80 hover:text-black"
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -76,11 +106,31 @@ export default function AppShell({
           })}
         </nav>
 
-        <div className="mt-auto rounded-2xl border border-black/10 bg-[#f8f8f8] p-4">
-          <p className="text-sm font-semibold text-black mb-1">Workspace</p>
-          <p className="text-xs leading-[1.6] text-black/55">
-            Event operations dashboard scaffold.
-          </p>
+        <div className="mt-auto flex flex-col justify-between gap-3 border-t border-white/10 pt-6">
+          <Link
+            href="/settings"
+            className="flex items-center cursor-pointer gap-2 rounded-2xl px-4 py-3 text-sm font-medium text-white hover:bg-white/20 hover:text-white"
+          >
+            <Settings className="h-4 w-4" />
+            Settings
+          </Link>
+          <button
+            onClick={() => signOut({ callbackUrl: "/" })}
+            className="flex items-center cursor-pointer gap-2 rounded-2xl px-4 py-3 text-sm font-medium text-white hover:bg-red-400/20 hover:text-red-300"
+          >
+            <LogOut className="h-4 w-4" />
+            Sign Out
+          </button>
+        </div>
+
+        <div className="mt-3 rounded-2xl border border-black/10 bg-[#f8f8f81e] p-4">
+          <div className="flex items-center gap-1">
+            <p className="text-sm font-bold mb-1 uppercase bg-teal-600 rounded-full w-8 h-8 flex items-center justify-center text-white">
+              {orgInitials}
+            </p>
+
+            <p className="text-sm font-medium text-white">{organizationName}</p>
+          </div>
         </div>
       </aside>
 
@@ -92,17 +142,11 @@ export default function AppShell({
           <div className="flex items-center gap-3">
             <Link
               href="/settings"
-              className="hidden rounded-full border border-black/10 px-4 py-2 text-sm font-medium text-black/70 hover:bg-black/5 md:inline-flex"
+              className="hidden rounded-full bg-black px-4 py-2 text-sm font-semibold text-white hover:bg-black/80 md:inline-flex justify-center items-center"
             >
-              Settings
+              <IoMdAdd className="mr-2 h-4 w-4" />
+              New Event
             </Link>
-            <button
-              onClick={() => signOut({ callbackUrl: "/login" })}
-              className="inline-flex items-center gap-2 rounded-full bg-black px-4 py-2 text-sm font-semibold text-white hover:bg-black/80"
-            >
-              <LogOut className="h-4 w-4" />
-              Logout
-            </button>
           </div>
         </header>
 

@@ -48,12 +48,12 @@ export default function Navbar() {
             alt="Liinke Logo"
             width={500}
             height={500}
-            className="w-28 md:w-28"
+            className="w-20 md:w-28"
           />
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-2 lg:gap-3">
+        <div className="hidden lg:flex items-center gap-2 lg:gap-3">
           {NavLinks.map((link) =>
             link.subLinks ? (
               <DropdownMenu key={link.name}>
@@ -86,19 +86,14 @@ export default function Navbar() {
         </div>
 
         {/* Desktop Auth Buttons */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <Link
             href="/login"
             className="text-sm text-gray-700 hover:text-gray-900 px-2 py-2 rounded-full transition-colors"
           >
             Log in
           </Link>
-          <Link
-            href="mailto:sales@liinke.io"
-            className="bg-[#1e9579] text-sm text-white px-4 py-2 rounded-full hover:bg-[#197e65] transition-colors"
-          >
-            Book a Demo
-          </Link>
+
           <Link
             href="/signup"
             className="text-black text-sm rounded-full border border-black px-4 py-2 cursor-pointer hover:bg-black hover:text-white transition-colors"
@@ -107,7 +102,7 @@ export default function Navbar() {
           </Link>
         </div>
 
-        <div className="md:hidden flex items-center gap-2">
+        <div className="lg:hidden flex items-center gap-2">
           <Link
             href="/signup"
             className="bg-[#1e9579] text-white px-3.5 py-2 text-sm rounded-full hover:bg-[#197e65]"
@@ -128,13 +123,13 @@ export default function Navbar() {
       </div>
 
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-20.5 left-0 w-full h-[70vh] bg-white shadow-md flex flex-col justify-between py-4 z-40">
+        <div className="lg:hidden absolute top-20.5 left-0 w-full h-[70vh] md:h-[50vh] bg-white shadow-md flex flex-col justify-between py-4 z-40">
           {/* Nav Links */}
           <div className="flex flex-col gap-2 w-full overflow-y-auto mt-1 px-2">
             {NavLinks.map((link) => (
               <div key={link.name} className="flex flex-col w-full">
                 <button
-                  className="flex justify-between cursor-pointer items-center w-full rounded-2xl px-4 py-3 text-base font-medium text-gray-700 hover:bg-black/5 hover:text-gray-900"
+                  className="flex justify-between cursor-pointer items-center w-full rounded-2xl px-4 py-3 text-sm md:text-base font-medium text-gray-700 hover:bg-black/5 hover:text-gray-900"
                   onClick={() => {
                     if (link.subLinks) {
                       setMobileDropdownOpen(
@@ -176,13 +171,7 @@ export default function Navbar() {
             >
               Log in
             </Link>
-            <Link
-              href="mailto:sales@liinke.io"
-              className="w-full px-4 py-3 bg-[#1e9579] text-white rounded-full text-center hover:bg-[#197e65]"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Book a Demo
-            </Link>
+
             <Link
               href="/signup"
               className="w-full px-4 py-3 bg-black text-white rounded-full text-center hover:bg-black/80"

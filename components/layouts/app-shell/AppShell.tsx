@@ -9,6 +9,8 @@ import { GoShieldCheck } from "react-icons/go";
 import { IoQrCode } from "react-icons/io5";
 import { SlOrganization } from "react-icons/sl";
 
+import { Button } from "@/components/ui/button";
+
 import {
   LayoutDashboard,
   CalendarDays,
@@ -21,6 +23,8 @@ import {
 import Image from "next/image";
 import DashboardSignedOut from "../dashboard/errorpages/DashboardSignedOut";
 import { useOrganization } from "../dashboard/organization-provider";
+import { useState } from "react";
+import EventsModal from "../dashboard/eventsTab/modal/eventsModal";
 
 const navItems = [
   {
@@ -61,6 +65,15 @@ export default function AppShell({
   const { data: session } = useSession();
   const object = useOrganization();
   const organizationName = object?.organization?.name || "Organization";
+  const [openModal, setOpenModal] = useState(false);
+
+  const handleModal = () => {
+    setOpenModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setOpenModal(false);
+  };
 
   const orgInitials = organizationName
     .split(" ")
@@ -72,6 +85,8 @@ export default function AppShell({
   if (!session?.user) {
     return <DashboardSignedOut />;
   }
+
+  const today = new Date();
 
   return (
     <div className="min-h-screen bg-[#f8f8f8] text-black lg:grid lg:grid-cols-[280px_1fr]">
@@ -137,16 +152,35 @@ export default function AppShell({
       <div className="flex min-h-screen flex-col">
         <header className="flex items-center justify-between border-b border-black/10 bg-white px-4 py-4 md:px-6">
           <div>
-            <h1 className="text-lg font-bold text-black">{organizationName}</h1>
+            {/* Tab name */}
+            <h1 className="text-lg font-bold text-black">
+              {navItems.find((item) => item.href === pathname)?.name ||
+                "Dashboard"}
+            </h1>
+            <p className="text-sm text-black/50">
+              {today.toLocaleDateString("en-US", {
+                weekday: "long",
+                month: "long",
+                day: "numeric",
+                year: "numeric",
+              })}
+            </p>
           </div>
           <div className="flex items-center gap-3">
-            <Link
-              href="/settings"
-              className="hidden rounded-full bg-black px-4 py-2 text-sm font-semibold text-white hover:bg-black/80 md:inline-flex justify-center items-center"
-            >
-              <IoMdAdd className="mr-2 h-4 w-4" />
-              New Event
-            </Link>
+            {openModal ? (
+              <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 transition-all duration-300 ease-in-out">
+                <EventsModal onClose={handleCloseModal} />
+              </div>
+            ) : (
+              <Button
+                onClick={handleModal}
+                className="hidden rounded-full cursor-pointer bg-black px-4 py-6 text-base font-semibold text-white hover:bg-black/80 md:inline-flex justify-center items-center"
+              >
+                {" "}
+                <IoMdAdd className="mr-2 h-4 w-4" />
+                New Event
+              </Button>
+            )}
           </div>
         </header>
 

@@ -11,7 +11,12 @@ const activity = [
   "Onboarded 3 new operators to the team",
 ];
 
-export default function DashboardPage() {
+export default async function DashboardPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
   return (
     <div className="space-y-6">
       <section>

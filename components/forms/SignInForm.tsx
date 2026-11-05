@@ -8,7 +8,7 @@ type SignInFormProps = {
 };
 
 export default function SignInForm({
-  callbackUrl = "/dashboard",
+  callbackUrl = "/select-organization",
 }: SignInFormProps) {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);

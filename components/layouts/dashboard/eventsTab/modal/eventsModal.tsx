@@ -1,33 +1,56 @@
+"use client";
+
+import { useState } from "react";
 import { MdClose } from "react-icons/md";
-import ModalSideBar from "./modalSideBar";
+import ModalSideBar, { type EventFormSection } from "./modalSideBar";
 import { EventForm } from "./eventForm";
 
 export default function EventsModal({ onClose }: { onClose: () => void }) {
+  const [activeSection, setActiveSection] =
+    useState<EventFormSection>("basics");
+  const [completedSections, setCompletedSections] = useState<
+    EventFormSection[]
+  >([]);
+
+  const handleSectionComplete = (section: EventFormSection) => {
+    setCompletedSections((current) =>
+      current.includes(section) ? current : [...current, section],
+    );
+  };
+
   return (
-    <div className="min-h-screen flex w-full z-50 bg-[#f8f8f8] text-black lg:grid lg:grid-cols-[280px_1fr] transition-all duration-300 ease-in-out">
-      {/* sidebar */}
-      <aside className="hidden border-r border-black/10 bg-black px-5 py-6 lg:flex lg:flex-col">
-        <ModalSideBar />
+    <div className="flex max-h-[92vh] min-h-[680px] w-full max-w-6xl overflow-hidden rounded-3xl bg-[#f8f8f8] text-black shadow-2xl">
+      <aside className="hidden w-[280px] shrink-0 border-r border-white/10 bg-black px-5 py-6 lg:flex lg:flex-col">
+        <ModalSideBar
+          activeSection={activeSection}
+          completedSections={completedSections}
+          onSectionChange={setActiveSection}
+        />
       </aside>{" "}
-      <div className="flex min-h-screen flex-col">
-        <header className="flex relative items-center justify-between border-b border-black/10 bg-white px-4 py-4 md:px-6">
+      <div className="flex min-h-0 flex-1 flex-col">
+        <header className="flex items-center justify-between border-b border-black/10 bg-white px-5 py-4 md:px-8">
           <div>
-            {/* Tab name */}
-            <h1 className="text-lg font-bold text-black">Add New Event</h1>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-700">
+              Event workspace
+            </p>
+            <h1 className="mt-1 text-xl font-bold text-black">Create event</h1>
           </div>
-          <div className="flex absolute top-8 right-12 items-center gap-3">
-            <button
-              onClick={onClose}
-              className="hidden text-2xl p-1 font-semibold cursor-pointer text-black hover:text-white bg-white border border-gray-400 hover:bg-black rounded-full md:inline-flex items-center justify-center w-12 h-12 transition-all duration-400 ease-in-out"
-            >
-              {" "}
-              <MdClose />
-            </button>
-          </div>
+          <button
+            onClick={onClose}
+            aria-label="Close event form"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white text-2xl text-black transition-colors hover:bg-black hover:text-white"
+          >
+            <MdClose />
+          </button>
         </header>
 
-        <main className="flex-1 px-4 py-6 md:px-6 lg:px-8">
-          <EventForm />
+        <main className="min-h-0 flex-1 overflow-y-auto px-5 py-7 md:px-10 md:py-9">
+          <EventForm
+            activeSection={activeSection}
+            onCancel={onClose}
+            onSectionChange={setActiveSection}
+            onSectionComplete={handleSectionComplete}
+          />
         </main>
       </div>
     </div>

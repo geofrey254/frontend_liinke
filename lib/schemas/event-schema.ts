@@ -11,6 +11,13 @@ export const EventStatusSchema = z.enum([
 
 export type EventStatus = z.infer<typeof EventStatusSchema>;
 
+const EventDateTimeSchema = z.union([
+  z.string().datetime({ offset: true }),
+  z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, {
+    message: "Enter a valid date and time",
+  }),
+]);
+
 // Create Event
 export const CreateEventSchema = z
   .object({
@@ -26,21 +33,13 @@ export const CreateEventSchema = z
 
     timezone_name: z.string().max(64).default("Africa/Nairobi"),
 
-    start_at: z.string().datetime({ offset: true }).nullable().optional(),
+    start_at: EventDateTimeSchema.nullable().optional(),
 
-    end_at: z.string().datetime({ offset: true }).nullable().optional(),
+    end_at: EventDateTimeSchema.nullable().optional(),
 
-    registration_opens_at: z
-      .string()
-      .datetime({ offset: true })
-      .nullable()
-      .optional(),
+    registration_opens_at: EventDateTimeSchema.nullable().optional(),
 
-    registration_closes_at: z
-      .string()
-      .datetime({ offset: true })
-      .nullable()
-      .optional(),
+    registration_closes_at: EventDateTimeSchema.nullable().optional(),
 
     venue_name: z.string().max(200).nullable().optional(),
 
@@ -135,21 +134,13 @@ export const UpdateEventSchema = z.object({
 
   timezone_name: z.string().max(64).optional(),
 
-  start_at: z.string().datetime({ offset: true }).nullable().optional(),
+  start_at: EventDateTimeSchema.nullable().optional(),
 
-  end_at: z.string().datetime({ offset: true }).nullable().optional(),
+  end_at: EventDateTimeSchema.nullable().optional(),
 
-  registration_opens_at: z
-    .string()
-    .datetime({ offset: true })
-    .nullable()
-    .optional(),
+  registration_opens_at: EventDateTimeSchema.nullable().optional(),
 
-  registration_closes_at: z
-    .string()
-    .datetime({ offset: true })
-    .nullable()
-    .optional(),
+  registration_closes_at: EventDateTimeSchema.nullable().optional(),
 
   venue_name: z.string().max(200).nullable().optional(),
 

@@ -1,8 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import { CalendarDays, ChevronRight } from "lucide-react";
 import { events } from "@/data/events";
+import { useOrganization } from "../organization-provider";
 
 export function UpcomingEventsCard() {
+  const { organization } = useOrganization();
+
   return (
     <div className="rounded-[24px] border border-black/10 bg-white p-5 shadow-sm md:p-6">
       <div className="flex items-center justify-between">
@@ -10,7 +15,12 @@ export function UpcomingEventsCard() {
           <p className="text-[0.72rem] font-bold uppercase tracking-[0.18em] text-teal-700">Upcoming events</p>
           <h3 className="mt-2 text-xl font-bold">Keep the calendar moving</h3>
         </div>
-        <Link href="/events" className="text-sm font-semibold text-black/50 hover:text-black">View all</Link>
+        <Link
+          href={`/${organization.slug}/events`}
+          className="text-sm font-semibold text-black/50 hover:text-black"
+        >
+          View all
+        </Link>
       </div>
       <div className="mt-5 divide-y divide-black/10">
         {events.map((event) => (

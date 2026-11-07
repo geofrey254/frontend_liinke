@@ -18,6 +18,17 @@ const EventDateTimeSchema = z.union([
   }),
 ]);
 
+function slugifyEventName(value: string) {
+  return value
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 100)
+    .replace(/-+$/, "");
+}
+
 // Create Event
 export const CreateEventSchema = z
   .object({
@@ -27,7 +38,7 @@ export const CreateEventSchema = z
 
     name: z.string().min(1, "Event name is required").max(200),
 
-    slug: z.string().min(1, "Event slug is required").max(100),
+    slug: z.string().max(100).optional(),
 
     description: z.string().nullable().optional(),
 
@@ -70,7 +81,15 @@ export const CreateEventSchema = z
         "Registration closing time must be after or equal to opening time",
       path: ["registration_closes_at"],
     },
-  );
+  )
+  .transform((data) => ({
+    ...data,
+    slug: slugifyEventName(data.slug || data.name),
+  }))
+  .refine((data) => data.slug.length > 0, {
+    message: "Event name must contain letters or numbers",
+    path: ["name"],
+  });
 
 export type CreateEventPayload = z.infer<typeof CreateEventSchema>;
 

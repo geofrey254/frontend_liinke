@@ -4,8 +4,15 @@ import { useState } from "react";
 import { MdClose } from "react-icons/md";
 import ModalSideBar, { type EventFormSection } from "./modalSideBar";
 import { EventForm } from "./eventForm";
+import type { Event } from "@/lib/schemas/event-schema";
 
-export default function EventsModal({ onClose }: { onClose: () => void }) {
+export default function EventsModal({
+  onClose,
+  event,
+}: {
+  onClose: () => void;
+  event?: Event;
+}) {
   const [activeSection, setActiveSection] =
     useState<EventFormSection>("basics");
   const [completedSections, setCompletedSections] = useState<
@@ -33,7 +40,9 @@ export default function EventsModal({ onClose }: { onClose: () => void }) {
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-700">
               Event workspace
             </p>
-            <h1 className="mt-1 text-xl font-bold text-black">Create event</h1>
+            <h1 className="mt-1 text-xl font-bold text-black">
+              {event ? "Edit event" : "Create event"}
+            </h1>
           </div>
           <button
             onClick={onClose}
@@ -46,6 +55,7 @@ export default function EventsModal({ onClose }: { onClose: () => void }) {
 
         <main className="min-h-0 flex-1 overflow-y-auto px-5 py-7 md:px-10 md:py-9">
           <EventForm
+            initialEvent={event}
             activeSection={activeSection}
             onCancel={onClose}
             onSectionChange={setActiveSection}

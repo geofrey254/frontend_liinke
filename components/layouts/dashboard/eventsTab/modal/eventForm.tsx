@@ -23,7 +23,9 @@ import {
 import {
   CreateEventSchema,
   type CreateEventPayload,
+  type Event,
 } from "@/lib/schemas/event-schema";
+import { useOrganization } from "@/components/layouts/dashboard/organization-provider";
 import type { EventFormSection } from "./modalSideBar";
 
 const sectionFields: Record<
@@ -70,17 +72,24 @@ const sectionContent: Record<
   },
 };
 
+function toDateTimeLocal(value: string | null | undefined) {
+  return value ? value.slice(0, 16) : null;
+}
+
 export function EventForm({
   activeSection,
   onCancel,
   onSectionChange,
   onSectionComplete,
+  initialEvent,
 }: {
   activeSection: EventFormSection;
   onCancel: () => void;
   onSectionChange: (section: EventFormSection) => void;
   onSectionComplete: (section: EventFormSection) => void;
+  initialEvent?: Event;
 }) {
+  const { organization } = useOrganization();
   const form = useForm<
     z.input<typeof CreateEventSchema>,
     undefined,
@@ -89,19 +98,26 @@ export function EventForm({
     resolver: zodResolver(CreateEventSchema),
     mode: "onChange",
     defaultValues: {
-      organization_id: 0,
-      name: "",
-      slug: "",
-      timezone_name: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
-      registration_enabled: false,
-      description: "",
-      start_at: null,
-      end_at: null,
-      registration_opens_at: null,
-      registration_closes_at: null,
-      venue_name: null,
-      venue_address: null,
-      capacity: null,
+      organization_id: initialEvent?.organization_id ?? organization.id,
+      name: initialEvent?.name ?? "",
+      slug: initialEvent?.slug ?? "",
+      timezone_name:
+        initialEvent?.timezone_name ??
+        Intl.DateTimeFormat().resolvedOptions().timeZone ??
+        "UTC",
+      registration_enabled: initialEvent?.registration_enabled ?? false,
+      description: initialEvent?.description ?? "",
+      start_at: toDateTimeLocal(initialEvent?.start_at),
+      end_at: toDateTimeLocal(initialEvent?.end_at),
+      registration_opens_at: toDateTimeLocal(
+        initialEvent?.registration_opens_at,
+      ),
+      registration_closes_at: toDateTimeLocal(
+        initialEvent?.registration_closes_at,
+      ),
+      venue_name: initialEvent?.venue_name ?? null,
+      venue_address: initialEvent?.venue_address ?? null,
+      capacity: initialEvent?.capacity ?? null,
     },
   });
   const [registrationOpensAt, registrationClosesAt] = useWatch({
@@ -109,27 +125,51 @@ export function EventForm({
     name: ["registration_opens_at", "registration_closes_at"],
   });
   const [now, setNow] = React.useState(() => Date.now());
+  const [isSaving, setIsSaving] = React.useState(false);
 
   React.useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 60_000);
     return () => window.clearInterval(timer);
   }, []);
 
-  function onSubmit(data: CreateEventPayload, isDraft = false) {
-    toast(isDraft ? "Draft saved" : "Event ready to publish", {
-      description: (
-        <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
-          <code>{JSON.stringify(data, null, 2)}</code>
-        </pre>
-      ),
-      position: "bottom-right",
-      classNames: {
-        content: "flex flex-col gap-2",
-      },
-      style: {
-        "--border-radius": "calc(var(--radius)  + 4px)",
-      } as React.CSSProperties,
-    });
+  async function onSubmit(data: CreateEventPayload, isDraft = false) {
+    setIsSaving(true);
+    try {
+      const response = await fetch(
+        isDraft
+          ? initialEvent
+            ? `/api/events/${initialEvent.id}`
+            : "/api/events/draft"
+          : "/api/events",
+        {
+          method: isDraft && initialEvent ? "PATCH" : "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        },
+      );
+
+      const responseData = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        throw new Error(
+          responseData?.error ??
+            responseData?.detail ??
+            `Failed to ${isDraft ? "save the draft" : "create the event"}.`,
+        );
+      }
+
+      toast.success(isDraft ? "Draft saved" : "Event created", {
+        description: isDraft
+          ? "Your draft is ready to edit from the Drafts tab."
+          : "Your event has been created successfully.",
+        position: "bottom-right",
+      });
+      window.dispatchEvent(new Event("events:changed"));
+    } finally {
+      setIsSaving(false);
+    }
   }
 
   async function handleContinue() {
@@ -139,13 +179,76 @@ export function EventForm({
     onSectionComplete(activeSection);
     if (activeSection === "basics") onSectionChange("schedule");
     if (activeSection === "schedule") onSectionChange("guests");
-    if (activeSection === "guests") {
-      await form.handleSubmit((data) => onSubmit(data))();
+  }
+
+  async function handleSaveDraft() {
+    try {
+      const isValid = await form.trigger();
+      if (!isValid) return;
+
+      await onSubmit(form.getValues() as CreateEventPayload, true);
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Failed to save the draft.",
+      );
     }
   }
 
-  function handleSaveDraft() {
-    onSubmit(form.getValues() as CreateEventPayload, true);
+  async function handlePublish() {
+    try {
+      const isValid = await form.trigger();
+      if (!isValid || !initialEvent) return;
+
+      setIsSaving(true);
+      const data = form.getValues() as CreateEventPayload;
+      const updateResponse = await fetch(`/api/events/${initialEvent.id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+      const updateData = await updateResponse.json().catch(() => null);
+
+      if (!updateResponse.ok) {
+        throw new Error(
+          updateData?.error ?? updateData?.detail ?? "Failed to save event.",
+        );
+      }
+
+      const publishResponse = await fetch(
+        `/api/events/${initialEvent.id}/publish`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        },
+      );
+      const publishData = await publishResponse.json().catch(() => null);
+
+      if (!publishResponse.ok) {
+        throw new Error(
+          publishData?.error ??
+            publishData?.detail ??
+            "Failed to publish event.",
+        );
+      }
+
+      toast.success("Event published", {
+        description: "Your event is now visible to guests.",
+        position: "bottom-right",
+      });
+      window.dispatchEvent(new Event("events:changed"));
+      onCancel();
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Failed to publish event.",
+      );
+    } finally {
+      setIsSaving(false);
+    }
   }
 
   const content = sectionContent[activeSection];
@@ -230,66 +333,91 @@ export function EventForm({
           )}
           {activeSection === "schedule" && (
             <>
-          <div className="grid gap-6 md:grid-cols-2">
-            <Controller
-              name="timezone_name"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="event-timezone">Timezone</FieldLabel>
-                  <select
-                    {...field}
-                    id="event-timezone"
-                    aria-invalid={fieldState.invalid}
-                    className="rounded-md border border-input bg-background px-3 py-3"
-                  >
-                    {[
-                      "UTC",
-                      "Africa/Nairobi",
-                      "America/Los_Angeles",
-                      "America/New_York",
-                      "Asia/Dubai",
-                      "Asia/Kolkata",
-                      "Asia/Singapore",
-                      "Europe/London",
-                      "Europe/Paris",
-                    ].map((timezone) => (
-                      <option key={timezone} value={timezone}>
-                        {timezone}
-                      </option>
-                    ))}
-                  </select>
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
+              <div className="grid gap-6 md:grid-cols-2">
+                <Controller
+                  name="timezone_name"
+                  control={form.control}
+                  render={({ field, fieldState }) => (
+                    <Field data-invalid={fieldState.invalid}>
+                      <FieldLabel htmlFor="event-timezone">Timezone</FieldLabel>
+                      <select
+                        {...field}
+                        id="event-timezone"
+                        aria-invalid={fieldState.invalid}
+                        className="rounded-md border border-input bg-background px-3 py-3"
+                      >
+                        {[
+                          "UTC",
+                          "Africa/Nairobi",
+                          "America/Los_Angeles",
+                          "America/New_York",
+                          "Asia/Dubai",
+                          "Asia/Kolkata",
+                          "Asia/Singapore",
+                          "Europe/London",
+                          "Europe/Paris",
+                        ].map((timezone) => (
+                          <option key={timezone} value={timezone}>
+                            {timezone}
+                          </option>
+                        ))}
+                      </select>
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
+                      )}
+                    </Field>
                   )}
-                </Field>
-              )}
-            />
-          </div>
-          <div className="grid gap-6 md:grid-cols-2">
-            {(
-              [
-                ["start_at", "Start time"],
-                ["end_at", "End time"],
-                ["registration_opens_at", "Registration opens"],
-                ["registration_closes_at", "Registration closes"],
-              ] as const
-            ).map(([name, label]) => (
+                />
+              </div>
+              <div className="grid gap-6 md:grid-cols-2">
+                {(
+                  [
+                    ["start_at", "Start time"],
+                    ["end_at", "End time"],
+                    ["registration_opens_at", "Registration opens"],
+                    ["registration_closes_at", "Registration closes"],
+                  ] as const
+                ).map(([name, label]) => (
+                  <Controller
+                    key={name}
+                    name={name}
+                    control={form.control}
+                    render={({ field, fieldState }) => (
+                      <Field data-invalid={fieldState.invalid}>
+                        <FieldLabel htmlFor={`event-${name}`}>
+                          {label}
+                        </FieldLabel>
+                        <Input
+                          {...field}
+                          id={`event-${name}`}
+                          type="datetime-local"
+                          value={field.value ?? ""}
+                          onChange={(event) =>
+                            field.onChange(event.target.value || null)
+                          }
+                          aria-invalid={fieldState.invalid}
+                        />
+                        {fieldState.invalid && (
+                          <FieldError errors={[fieldState.error]} />
+                        )}
+                      </Field>
+                    )}
+                  />
+                ))}
+              </div>
               <Controller
-                key={name}
-                name={name}
+                name="venue_name"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={`event-${name}`}>{label}</FieldLabel>
+                    <FieldLabel htmlFor="event-venue-name">
+                      Venue name
+                    </FieldLabel>
                     <Input
                       {...field}
-                      id={`event-${name}`}
-                      type="datetime-local"
+                      id="event-venue-name"
                       value={field.value ?? ""}
-                      onChange={(event) =>
-                        field.onChange(event.target.value || null)
-                      }
+                      placeholder="e.g. Nairobi Convention Centre"
                       aria-invalid={fieldState.invalid}
                     />
                     {fieldState.invalid && (
@@ -298,118 +426,99 @@ export function EventForm({
                   </Field>
                 )}
               />
-            ))}
-          </div>
-          <Controller
-            name="venue_name"
-            control={form.control}
-            render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="event-venue-name">Venue name</FieldLabel>
-                <Input
-                  {...field}
-                  id="event-venue-name"
-                  value={field.value ?? ""}
-                  placeholder="e.g. Nairobi Convention Centre"
-                  aria-invalid={fieldState.invalid}
-                />
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
+              <Controller
+                name="venue_address"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor="event-venue-address">
+                      Venue address
+                    </FieldLabel>
+                    <InputGroup>
+                      <InputGroupTextarea
+                        {...field}
+                        id="event-venue-address"
+                        value={field.value ?? ""}
+                        placeholder="Street, city, country"
+                        rows={3}
+                        aria-invalid={fieldState.invalid}
+                      />
+                    </InputGroup>
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
                 )}
-              </Field>
-            )}
-          />
-          <Controller
-            name="venue_address"
-            control={form.control}
-            render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="event-venue-address">
-                  Venue address
-                </FieldLabel>
-                <InputGroup>
-                  <InputGroupTextarea
-                    {...field}
-                    id="event-venue-address"
-                    value={field.value ?? ""}
-                    placeholder="Street, city, country"
-                    rows={3}
-                    aria-invalid={fieldState.invalid}
-                  />
-                </InputGroup>
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
-                )}
-              </Field>
-            )}
-          />
-          </>
+              />
+            </>
           )}
           {activeSection === "guests" && (
-          <>
-          <div className="grid gap-6 md:grid-cols-2">
-          <Controller
-            name="capacity"
-            control={form.control}
-            render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="event-capacity">Guest capacity</FieldLabel>
-                <Input
-                  {...field}
-                  id="event-capacity"
-                  type="number"
-                  min="0"
-                  value={field.value ?? ""}
-                  onChange={(event) =>
-                    field.onChange(
-                      event.target.value === ""
-                        ? null
-                        : event.target.valueAsNumber,
-                    )
-                  }
-                  placeholder="e.g. 500"
-                  aria-invalid={fieldState.invalid}
+            <>
+              <div className="grid gap-6 md:grid-cols-2">
+                <Controller
+                  name="capacity"
+                  control={form.control}
+                  render={({ field, fieldState }) => (
+                    <Field data-invalid={fieldState.invalid}>
+                      <FieldLabel htmlFor="event-capacity">
+                        Guest capacity
+                      </FieldLabel>
+                      <Input
+                        {...field}
+                        id="event-capacity"
+                        type="number"
+                        min="0"
+                        value={field.value ?? ""}
+                        onChange={(event) =>
+                          field.onChange(
+                            event.target.value === ""
+                              ? null
+                              : event.target.valueAsNumber,
+                          )
+                        }
+                        placeholder="e.g. 500"
+                        aria-invalid={fieldState.invalid}
+                      />
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
+                      )}
+                    </Field>
+                  )}
                 />
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
-                )}
-              </Field>
-            )}
-          />
-          </div>
-          <Controller
-          name="registration_enabled"
-            control={form.control}
-            render={({ field }) => {
-              const registrationIsOpen =
-                field.value &&
-                (!registrationOpensAt ||
-                  new Date(registrationOpensAt).getTime() <= now) &&
-                (!registrationClosesAt ||
-                  new Date(registrationClosesAt).getTime() >= now);
+              </div>
+              <Controller
+                name="registration_enabled"
+                control={form.control}
+                render={({ field }) => {
+                  const registrationIsOpen =
+                    field.value &&
+                    (!registrationOpensAt ||
+                      new Date(registrationOpensAt).getTime() <= now) &&
+                    (!registrationClosesAt ||
+                      new Date(registrationClosesAt).getTime() >= now);
 
-              return (
-                <Field>
-                  <label className="flex items-start gap-3">
-                    <input
-                      type="checkbox"
-                      checked={field.value}
-                      onChange={field.onChange}
-                      className="mt-1 h-4 w-4"
-                    />
-                    <span>
-                      <FieldLabel>Open registration</FieldLabel>
-                      <FieldDescription>
-                        {registrationIsOpen
-                          ? "Registration is currently open."
-                          : "Registration is currently closed until the configured opening time."}
-                      </FieldDescription>
-                    </span>
-                  </label>
-                </Field>
-              );
-            }}
-          />
+                  return (
+                    <Field>
+                      <label className="flex items-start gap-3">
+                        <input
+                          type="checkbox"
+                          checked={field.value}
+                          onChange={field.onChange}
+                          className="mt-1 h-4 w-4"
+                        />
+                        <span>
+                          <FieldLabel>Open registration</FieldLabel>
+                          <FieldDescription>
+                            {registrationIsOpen
+                              ? "Registration is currently open."
+                              : "Registration is currently closed until the configured opening time."}
+                          </FieldDescription>
+                        </span>
+                      </label>
+                    </Field>
+                  );
+                }}
+              />
             </>
           )}
         </FieldGroup>
@@ -425,17 +534,35 @@ export function EventForm({
             <button
               type="button"
               onClick={handleSaveDraft}
-              className="rounded-full border border-black/15 bg-white px-5 py-3 text-sm font-semibold transition-colors hover:border-black/40"
+              disabled={isSaving}
+              className="rounded-full border border-black/15 bg-white px-5 py-3 text-sm font-semibold transition-colors hover:border-black/40 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              Save draft
+              {isSaving
+                ? "Saving..."
+                : initialEvent?.status === "published"
+                  ? "Save changes"
+                  : "Save draft"}
             </button>
-            <button
-              type="button"
-              onClick={handleContinue}
-              className="rounded-full bg-black px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-black/80"
-            >
-              {activeSection === "guests" ? "Create event" : "Continue"}
-            </button>
+            {initialEvent?.status === "draft" && activeSection === "guests" && (
+              <button
+                type="button"
+                onClick={handlePublish}
+                disabled={isSaving}
+                className="rounded-full bg-teal-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {isSaving ? "Publishing..." : "Publish event"}
+              </button>
+            )}
+            {activeSection !== "guests" && (
+              <button
+                type="button"
+                onClick={handleContinue}
+                disabled={isSaving}
+                className="rounded-full bg-black px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-black/80 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Continue
+              </button>
+            )}
           </div>
         </div>
       </form>

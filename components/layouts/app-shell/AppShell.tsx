@@ -65,6 +65,7 @@ export default function AppShell({
   const { data: session } = useSession();
   const object = useOrganization();
   const organizationName = object?.organization?.name || "Organization";
+  const organizationSlug = object?.organization?.slug;
   const [openModal, setOpenModal] = useState(false);
 
   const handleModal = () => {
@@ -91,7 +92,10 @@ export default function AppShell({
   return (
     <div className="min-h-screen bg-[#f8f8f8] text-black lg:grid lg:grid-cols-[280px_1fr]">
       <aside className="hidden border-r border-black/10 bg-black px-5 py-6 lg:flex lg:flex-col">
-        <Link href="/dashboard" className="mb-10 inline-flex w-fit">
+        <Link
+          href={`/${organizationSlug}/dashboard`}
+          className="mb-10 inline-flex w-fit"
+        >
           <Image
             src="/logos/whitecrop.png"
             alt="Liinke Logo"
@@ -107,9 +111,9 @@ export default function AppShell({
             return (
               <Link
                 key={item.name}
-                href={item.href}
+                href={`/${organizationSlug}${item.href}`}
                 className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${
-                  pathname === item.href
+                  pathname === `/${organizationSlug}${item.href}`
                     ? "bg-teal-50 text-teal-700"
                     : "text-white hover:bg-white/80 hover:text-black"
                 }`}
@@ -123,7 +127,7 @@ export default function AppShell({
 
         <div className="mt-auto flex flex-col justify-between gap-3 border-t border-white/10 pt-6">
           <Link
-            href="/settings"
+            href={`/${organizationSlug}/settings`}
             className="flex items-center cursor-pointer gap-2 rounded-2xl px-4 py-3 text-sm font-medium text-white hover:bg-white/20 hover:text-white"
           >
             <Settings className="h-4 w-4" />

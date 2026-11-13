@@ -83,7 +83,7 @@ export default function EventsWorkspace({
               key={tab}
               type="button"
               onClick={() => setActiveTab(tab)}
-              className={`border-b-2 px-4 py-3 text-sm font-semibold capitalize ${
+              className={`border-b-2 px-4 py-3 cursor-pointer text-sm font-semibold capitalize ${
                 activeTab === tab
                   ? "border-teal-600 text-teal-700"
                   : "border-transparent text-black/45 hover:text-black"
@@ -152,7 +152,7 @@ export default function EventsWorkspace({
                   <button
                     type="button"
                     onClick={() => setEditingEvent(event)}
-                    className="inline-flex items-center gap-2 rounded-full border border-black/15 px-4 py-2 text-sm font-semibold hover:border-black/40"
+                    className="inline-flex items-center cursor-pointer gap-2 rounded-full border border-black/15 px-4 py-2 text-sm font-semibold hover:border-black/40"
                   >
                     <FilePenLine className="h-4 w-4" /> Edit
                   </button>

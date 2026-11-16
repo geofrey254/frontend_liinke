@@ -1,0 +1,34 @@
+import { backendRequest } from "@/lib/server-api";
+
+export async function GET(
+  request: Request,
+  { params }: { params: Promise<{ batchId: string; action: string[] }> },
+) {
+  const { batchId, action } = await params;
+  const query = new URL(request.url).search;
+  return backendRequest(`/guest-imports/${batchId}/${action.join("/")}${query}`);
+}
+
+export async function POST(
+  request: Request,
+  { params }: { params: Promise<{ batchId: string; action: string[] }> },
+) {
+  const { batchId, action } = await params;
+  return backendRequest(`/guest-imports/${batchId}/${action.join("/")}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: await request.text(),
+  });
+}
+
+export async function PATCH(
+  request: Request,
+  { params }: { params: Promise<{ batchId: string; action: string[] }> },
+) {
+  const { batchId, action } = await params;
+  return backendRequest(`/guest-imports/${batchId}/${action.join("/")}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: await request.text(),
+  });
+}

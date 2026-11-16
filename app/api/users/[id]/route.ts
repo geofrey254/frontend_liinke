@@ -1,9 +1,9 @@
 // get user by id
 export async function GET(
-  request: Request,
-  { params }: { params: { id: string } },
+  _request: Request,
+  { params }: { params: Promise<{ id: string }> },
 ) {
-  const { id } = params;
+  const { id } = await params;
 
   const response = await fetch(`${process.env.BACKEND_API_URL}/users/${id}/`, {
     method: "GET",
@@ -23,9 +23,9 @@ export async function GET(
 // update user by id
 export async function PUT(
   request: Request,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
-  const { id } = params;
+  const { id } = await params;
   const requestData = await request.json();
 
   const response = await fetch(`${process.env.BACKEND_API_URL}/users/${id}/`, {
@@ -46,10 +46,10 @@ export async function PUT(
 
 // delete user by id
 export async function DELETE(
-  request: Request,
-  { params }: { params: { id: string } },
+  _request: Request,
+  { params }: { params: Promise<{ id: string }> },
 ) {
-  const { id } = params;
+  const { id } = await params;
 
   const response = await fetch(`${process.env.BACKEND_API_URL}/users/${id}/`, {
     method: "DELETE",

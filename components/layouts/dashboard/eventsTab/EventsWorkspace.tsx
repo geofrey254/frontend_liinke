@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { CalendarDays, FilePenLine, LoaderCircle, Plus } from "lucide-react";
+import { CalendarDays, FilePenLine, LoaderCircle } from "lucide-react";
 import EventsModal from "./modal/eventsModal";
 import type { Event } from "@/lib/schemas/event-schema";
+import EventGuestPanel from "@/components/guests/EventGuestPanel";
 
 type EventTab = "published" | "drafts";
 
@@ -18,6 +19,7 @@ export default function EventsWorkspace({
   const [error, setError] = useState<string | null>(null);
   const [editingEvent, setEditingEvent] = useState<Event>();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [guestEvent, setGuestEvent] = useState<Event | null>(null);
 
   const loadEvents = useCallback(async () => {
     setIsLoading(true);
@@ -149,13 +151,12 @@ export default function EventsWorkspace({
                   {event.status}
                 </span>
                 {(event.status === "draft" || event.status === "published") && (
-                  <button
-                    type="button"
-                    onClick={() => setEditingEvent(event)}
-                    className="inline-flex items-center cursor-pointer gap-2 rounded-full border border-black/15 px-4 py-2 text-sm font-semibold hover:border-black/40"
-                  >
-                    <FilePenLine className="h-4 w-4" /> Edit
-                  </button>
+                  <div className="flex gap-2">
+                    <button type="button" onClick={() => setGuestEvent(event)} className="rounded-full border border-teal-600 px-4 py-2 text-sm font-semibold text-teal-700 hover:bg-teal-50">Guests</button>
+                    <button type="button" onClick={() => setEditingEvent(event)} className="inline-flex items-center cursor-pointer gap-2 rounded-full border border-black/15 px-4 py-2 text-sm font-semibold hover:border-black/40">
+                      <FilePenLine className="h-4 w-4" /> Edit
+                    </button>
+                  </div>
                 )}
               </div>
             ))}
@@ -175,6 +176,7 @@ export default function EventsWorkspace({
           />
         </div>
       )}
+      {guestEvent && <EventGuestPanel eventId={guestEvent.id} eventName={guestEvent.name} onClose={() => setGuestEvent(null)} />}
     </>
   );
 }

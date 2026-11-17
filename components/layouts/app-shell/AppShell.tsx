@@ -298,7 +298,7 @@ export default function AppShell({
           </Button>
         </header>
 
-        <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 md:px-6 lg:px-8">
+        <main className="mx-auto w-full flex-1 px-4 py-6 md:px-6 lg:px-8">
           {children}
         </main>
       </div>

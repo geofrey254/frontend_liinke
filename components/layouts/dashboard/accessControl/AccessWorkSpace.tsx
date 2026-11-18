@@ -29,7 +29,7 @@ const getVenue = (event: Event) => {
   return e.venue_name || e.venue || e.location || null;
 };
 
-function formatStart(event: Event) {
+export function formatStart(event: Event) {
   if (!event.start_at) return null;
   const date = new Date(event.start_at);
   if (Number.isNaN(date.getTime())) return null;
@@ -52,7 +52,7 @@ function formatStart(event: Event) {
   }
 }
 
-function relativeUntil(startMs: number, now: number) {
+export function relativeUntil(startMs: number, now: number) {
   const mins = Math.max(1, Math.floor((startMs - now) / 60000));
   if (mins < 60) return `in ${mins} min`;
   const hours = Math.floor(mins / 60);
@@ -61,14 +61,14 @@ function relativeUntil(startMs: number, now: number) {
   return days === 1 ? "tomorrow" : `in ${days} days`;
 }
 
-type Display = {
+export type Display = {
   label: string;
   hint?: string;
   tone: "live" | "upcoming" | "draft" | "neutral";
   rank: number; // used to sort: live first, drafts and ended last
 };
 
-function getDisplay(event: Event, now: number): Display {
+export function getDisplay(event: Event, now: number): Display {
   if (event.status === "draft") {
     return { label: "Draft", tone: "draft", rank: 2 };
   }
@@ -100,7 +100,10 @@ function getDisplay(event: Event, now: number): Display {
   return { label: "Ended", tone: "neutral", rank: 3 };
 }
 
-const BADGE_STYLES: Record<Display["tone"], { badge: string; dot: string }> = {
+export const BADGE_STYLES: Record<
+  Display["tone"],
+  { badge: string; dot: string }
+> = {
   live: { badge: "bg-teal-600 text-white ring-teal-600", dot: "bg-white" },
   upcoming: {
     badge: "bg-teal-50 text-teal-700 ring-teal-600/20",
@@ -116,7 +119,7 @@ const BADGE_STYLES: Record<Display["tone"], { badge: string; dot: string }> = {
   },
 };
 
-function StatusBadge({ display }: { display: Display }) {
+export function StatusBadge({ display }: { display: Display }) {
   const styles = BADGE_STYLES[display.tone];
   return (
     <div className="flex items-center gap-2">

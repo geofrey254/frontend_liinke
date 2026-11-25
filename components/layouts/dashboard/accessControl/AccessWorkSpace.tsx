@@ -232,7 +232,7 @@ export default function AccessWorkspace({
     <section data-organization-slug={organizationSlug}>
       {/* Header */}
       <div className="pb-6">
-        <h2 className="text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.05em] text-black">
+        <h2 className="text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[1.05] tracking-tighter text-black">
           Which event are you securing?
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-black/55">
@@ -294,7 +294,7 @@ export default function AccessWorkspace({
                 <Link
                   key={event.id}
                   href={`/${organizationSlug}/access-control/${event.slug}`}
-                  className="group flex flex-col rounded-xl border-2 border-black bg-white p-5 shadow-sm transition-colors hover:border-black/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
+                  className="group flex flex-col rounded-xl border-2 border-black bg-white p-5 shadow-sm  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 transition hover:-translate-y-0.5 hover:border-black hover:shadow-[4px_4px_0_0_#0d9488]"
                 >
                   <StatusBadge display={display} />
 

@@ -8,6 +8,7 @@ import type { Event } from "@/lib/schemas/event-schema";
 
 import {
   AccessLevelResponseSchema,
+  SecurityZoneSchema,
   type AccessLevel,
   type SecurityZone,
 } from "@/lib/schemas/accesscontrol-schema";
@@ -84,6 +85,7 @@ export default function AccessControl({
 
   // Access levels enriched with their permitted security zones
   const [levelsState, setLevelsState] = useState<AccessLevel[]>(levels);
+  const [zonesState, setZones] = useState<SecurityZone[]>(zones);
 
   // --------------------------------------------------
   // Load access levels and permission assignments
@@ -124,8 +126,6 @@ export default function AccessControl({
         );
       }
 
-      console.log("Raw access levels response:", levelsData);
-
       // Validate access levels against the backend response schema.
       const parsedLevels = AccessLevelResponseSchema.array().parse(
         Array.isArray(levelsData) ? levelsData : (levelsData?.levels ?? []),
@@ -158,6 +158,56 @@ export default function AccessControl({
     }
   }, [event.id]);
 
+  // --------------------------------------------------
+  // Load zones
+  // --------------------------------------------------
+
+  const loadZones = useCallback(async () => {
+    console.log("Fetching security zones for event:", event.id);
+
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const url = `/api/events/${event.id}/security-zones`;
+
+      console.log("Request URL:", url);
+
+      const response = await fetch(url);
+
+      console.log("Zones response status:", response.status);
+
+      const data = await response.json().catch(() => null);
+
+      console.log("Raw zones response:", data);
+
+      if (!response.ok) {
+        throw new Error(
+          data?.detail ??
+            data?.error ??
+            `Security zones request failed (${response.status}).`,
+        );
+      }
+
+      const parsedZones = SecurityZoneSchema.array().parse(
+        Array.isArray(data) ? data : (data?.zones ?? []),
+      );
+
+      console.log("Parsed security zones:", parsedZones);
+
+      setZones(parsedZones);
+    } catch (error) {
+      console.error("Failed to retrieve security zones:", error);
+
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Unable to load security zones.",
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  }, [event.id]);
   // --------------------------------------------------
   // Handle permission changes
   // --------------------------------------------------
@@ -221,11 +271,13 @@ export default function AccessControl({
   useEffect(() => {
     const timer = window.setTimeout(() => {
       void loadLevels();
+      void loadZones();
     }, 0);
 
     // Listen for access-control updates elsewhere in the application.
     const handleChange = () => {
       void loadLevels();
+      void loadZones();
     };
 
     window.addEventListener("events:changed", handleChange);
@@ -234,7 +286,7 @@ export default function AccessControl({
       window.clearTimeout(timer);
       window.removeEventListener("events:changed", handleChange);
     };
-  }, [loadLevels]);
+  }, [loadLevels, loadZones]);
 
   // --------------------------------------------------
   // Derived statistics
@@ -268,7 +320,7 @@ export default function AccessControl({
           },
           {
             label: "Security zones",
-            value: zones.length,
+            value: zonesState.length,
           },
           {
             label: "Permissions granted",
@@ -351,19 +403,24 @@ export default function AccessControl({
                 <AccessLevelsPanel
                   eventId={event.id}
                   levels={levelsState}
-                  zones={zones}
+                  zones={zonesState}
                   onChanged={() => void loadLevels()}
                 />
               )}
 
               {tab === "zones" && (
-                <SecurityZonesPanel zones={zones} levels={levelsState} />
+                <SecurityZonesPanel
+                  eventId={event.id}
+                  zones={zonesState}
+                  levels={levelsState}
+                  onChanged={() => void loadZones()}
+                />
               )}
 
               {tab === "permissions" && (
                 <PermissionsPanel
                   levels={levelsState}
-                  zones={zones}
+                  zones={zonesState}
                   onToggle={handlePermissionToggle}
                 />
               )}

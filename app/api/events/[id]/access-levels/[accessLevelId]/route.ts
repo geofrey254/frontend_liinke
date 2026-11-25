@@ -10,14 +10,7 @@ type RouteContext = {
 export async function PATCH(request: Request, { params }: RouteContext) {
   const { id, accessLevelId } = await params;
 
-  console.log("========== ACCESS LEVEL PATCH ==========");
-  console.log("Event ID:", id);
-  console.log("Access Level ID:", accessLevelId);
-
   const body = await request.json();
-
-  console.log("Request body:", body);
-  console.log("Backend URL:", `/events/${id}/access-levels/${accessLevelId}`);
 
   try {
     const response = await backendRequest(
@@ -30,8 +23,6 @@ export async function PATCH(request: Request, { params }: RouteContext) {
         body: JSON.stringify(body),
       },
     );
-
-    console.log("Backend response:", response.status);
 
     return response;
   } catch (error) {

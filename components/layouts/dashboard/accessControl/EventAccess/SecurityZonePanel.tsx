@@ -1,4 +1,7 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import { MapPin } from "lucide-react";
 
 import type {
@@ -6,52 +9,82 @@ import type {
   SecurityZone,
 } from "@/lib/schemas/accesscontrol-schema";
 import { PanelHeader } from "./PanelHeader";
+import SecurityZoneModal from "./modals/SecurityZoneModal";
+import { SecurityZoneCard } from "./SecurityZoneCard";
 
 export function SecurityZonesPanel({
+  eventId,
   zones,
-  levels,
-  onAddZone,
+  onChanged,
 }: {
+  eventId: number;
   zones: SecurityZone[];
   levels: AccessLevel[];
-  onAddZone?: () => void;
+  onChanged?: () => void;
 }) {
+  const router = useRouter();
+  const [isAddOpen, setIsAddOpen] = useState(false);
+  const [editingZone, setEditingZone] = useState<SecurityZone>();
+
+  const isModalOpen = editingZone !== undefined || isAddOpen;
+
+  console.log("SecurityZonesPanel", { eventId, zones, editingZone, isAddOpen });
+
+  const closeModal = () => {
+    setEditingZone(undefined);
+    setIsAddOpen(false);
+  };
+
+  const handleSaved = () => {
+    closeModal();
+    if (onChanged) onChanged();
+    else router.refresh();
+  };
   return (
     <div className="flex flex-col gap-6">
       <PanelHeader
         title="Security zones"
         description="Areas of the venue that can be restricted by access level."
         actionLabel="Add zone"
-        onAction={onAddZone}
+        onAction={() => setIsAddOpen(true)}
       />
 
-      <div className="grid gap-4 md:grid-cols-2">
-        {zones.map((zone) => {
-          const count = levels.filter((l) =>
-            l.allowedZoneIds.includes(zone.id),
-          ).length;
-
-          return (
-            <div
+      {zones.length === 0 ? (
+        <div className="flex flex-col items-center rounded-2xl border border-dashed border-gray-300 px-4 py-14 text-center">
+          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#f8f8f8] text-black/40">
+            <MapPin className="h-5 w-5" />
+          </span>
+          <h4 className="mt-4 text-base font-semibold text-black">
+            No security zones yet
+          </h4>
+          <p className="mt-1 max-w-sm text-sm text-black/55">
+            Add zones to restrict access to certain areas of the venue. For
+            example, you might create a zone for VIP areas, backstage, or
+            staff-only areas.
+          </p>
+        </div>
+      ) : (
+        <div className="grid gap-4 md:grid-cols-2">
+          {zones.map((zone) => (
+            <SecurityZoneCard
               key={zone.id}
-              className="flex gap-4 rounded-2xl border border-gray-200 bg-white p-5"
-            >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-black text-white">
-                <MapPin className="h-4 w-4" />
-              </div>
-              <div className="min-w-0">
-                <h4 className="font-semibold text-black">{zone.name}</h4>
-                <p className="mt-0.5 text-sm text-gray-500">
-                  {zone.description}
-                </p>
-                <p className="mt-3 text-xs text-gray-400">
-                  {count} of {levels.length} levels allowed
-                </p>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+              zone={zone}
+              onEdit={() => setEditingZone(zone)}
+            />
+          ))}
+        </div>
+      )}
+
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <SecurityZoneModal
+            eventId={eventId}
+            zone={editingZone}
+            onClose={closeModal}
+            onSaved={handleSaved}
+          />
+        </div>
+      )}
     </div>
   );
 }

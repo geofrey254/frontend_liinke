@@ -294,7 +294,7 @@ export default function AccessWorkspace({
                 <Link
                   key={event.id}
                   href={`/${organizationSlug}/access-control/${event.slug}`}
-                  className="group flex flex-col rounded-xl border border-black/10 bg-white p-5 shadow-sm transition-colors hover:border-black/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
+                  className="group flex flex-col rounded-xl border-2 border-black bg-white p-5 shadow-sm transition-colors hover:border-black/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
                 >
                   <StatusBadge display={display} />
 

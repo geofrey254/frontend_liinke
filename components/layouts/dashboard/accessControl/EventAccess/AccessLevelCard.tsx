@@ -33,7 +33,7 @@ export function AccessLevelCard({
           className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-black text-white ${
             level.is_active ? "" : "opacity-50"
           }`}
-          style={{ backgroundColor: level.color }}
+          style={{ backgroundColor: level.color ?? "#0d9488" }}
         >
           <ShieldCheck className="h-5 w-5" aria-hidden />
         </div>

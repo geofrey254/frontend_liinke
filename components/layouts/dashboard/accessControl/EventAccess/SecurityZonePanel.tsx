@@ -1,7 +1,10 @@
 import React from "react";
 import { MapPin } from "lucide-react";
 
-import { AccessLevel, SecurityZone } from "@/types/access";
+import type {
+  AccessLevel,
+  SecurityZone,
+} from "@/lib/schemas/accesscontrol-schema";
 import { PanelHeader } from "./PanelHeader";
 
 export function SecurityZonesPanel({

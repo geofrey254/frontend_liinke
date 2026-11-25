@@ -1,7 +1,10 @@
 import React from "react";
 import { Check, Minus } from "lucide-react";
 
-import { AccessLevel, SecurityZone } from "@/types/access";
+import type {
+  AccessLevel,
+  SecurityZone,
+} from "@/lib/schemas/accesscontrol-schema";
 import { PanelHeader } from "./PanelHeader";
 
 export function PermissionsPanel({
@@ -12,7 +15,7 @@ export function PermissionsPanel({
   levels: AccessLevel[];
   zones: SecurityZone[];
   /** Called when a cell is clicked. Omit for a read-only matrix. */
-  onToggle?: (levelId: string, zoneId: string, allowed: boolean) => void;
+  onToggle?: (levelId: number, zoneId: number, allowed: boolean) => void;
 }) {
   return (
     <div className="flex flex-col gap-6">

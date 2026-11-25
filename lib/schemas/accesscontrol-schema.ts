@@ -9,6 +9,7 @@ export const AccessLevelSchema = z.object({
   description: z.string().nullable().optional(),
   color: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
   is_active: z.boolean(),
+  allowedZoneIds: z.array(z.number().int()).default([]),
 });
 
 export type AccessLevel = z.infer<typeof AccessLevelSchema>;

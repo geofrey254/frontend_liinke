@@ -1,20 +1,26 @@
 import * as z from "zod";
 
-// Access control levels
-export const AccessLevelSchema = z.object({
+// The exact access-level fields returned by the backend.
+export const AccessLevelResponseSchema = z.object({
   id: z.number().int(),
   event_id: z.number().int(),
-  name: z.string().min(1).max(100),
-  code: z.string().min(1).max(20),
+  name: z.string().min(1).max(120),
+  code: z.string().min(1).max(60),
   description: z.string().nullable().optional(),
-  color: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
+  color: z.string().nullable().optional(),
   is_active: z.boolean(),
-  allowedZoneIds: z.array(z.number().int()).default([]),
+});
+
+export type AccessLevelResponse = z.infer<typeof AccessLevelResponseSchema>;
+
+// Frontend access level, enriched with its permitted security-zone IDs.
+export const AccessLevelSchema = AccessLevelResponseSchema.extend({
+  allowedZoneIds: z.array(z.number().int()),
 });
 
 export type AccessLevel = z.infer<typeof AccessLevelSchema>;
 
-// Security zones
+// The exact security-zone fields returned by the backend.
 export const SecurityZoneSchema = z.object({
   id: z.number().int(),
   event_id: z.number().int(),
@@ -26,10 +32,9 @@ export const SecurityZoneSchema = z.object({
 
 export type SecurityZone = z.infer<typeof SecurityZoneSchema>;
 
-// AccessLevels and SecurityZones for an event
 export const EventAccessControlSchema = z.object({
   id: z.number().int(),
-  levels: z.array(AccessLevelSchema),
+  levels: z.array(AccessLevelResponseSchema),
   zones: z.array(SecurityZoneSchema),
 });
 

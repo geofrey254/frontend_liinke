@@ -34,6 +34,9 @@ export async function backendRequest(
       cache: "no-store",
     });
     const data = await response.json().catch(() => null);
+    if (response.status === 204) {
+      return new NextResponse(null, { status: 204 });
+    }
     if (!response.ok) {
       return NextResponse.json(
         {

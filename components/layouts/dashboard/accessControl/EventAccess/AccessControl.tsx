@@ -1,12 +1,15 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+
 import { KeyRound, MapPin, Users, Loader2, AlertCircle } from "lucide-react";
 
 import type { Event } from "@/lib/schemas/event-schema";
-import type {
-  AccessLevel,
-  SecurityZone,
+
+import {
+  AccessLevelResponseSchema,
+  type AccessLevel,
+  type SecurityZone,
 } from "@/lib/schemas/accesscontrol-schema";
 
 import { AccessControlHeader } from "./AccessControlHeader";
@@ -15,13 +18,17 @@ import { PermissionsPanel } from "./PermissionsPanel";
 import { SecurityZonesPanel } from "./SecurityZonePanel";
 import AccessLevelsPanel from "./AccessLevelsPanels";
 
-const TABS = [
-  { id: "levels", label: "1. Access levels", icon: Users },
-  { id: "zones", label: "2. Security zones", icon: MapPin },
-  { id: "permissions", label: "3. Permissions", icon: KeyRound },
-] as const;
+// --------------------------------------------------
+// Types
+// --------------------------------------------------
 
-type TabId = (typeof TABS)[number]["id"];
+type TabId = "levels" | "zones" | "permissions";
+
+type AccessLevelZoneAssignment = {
+  id: number;
+  access_level_id: number;
+  zone_id: number;
+};
 
 type Props = {
   event: Event;
@@ -33,6 +40,32 @@ type Props = {
   onEventChange?: (slug: string) => void;
 };
 
+// --------------------------------------------------
+// Tabs
+// --------------------------------------------------
+
+const TABS = [
+  {
+    id: "levels",
+    label: "1. Access levels",
+    icon: Users,
+  },
+  {
+    id: "zones",
+    label: "2. Security zones",
+    icon: MapPin,
+  },
+  {
+    id: "permissions",
+    label: "3. Permissions",
+    icon: KeyRound,
+  },
+] as const;
+
+// --------------------------------------------------
+// Component
+// --------------------------------------------------
+
 export default function AccessControl({
   event,
   organizationSlug,
@@ -42,48 +75,75 @@ export default function AccessControl({
   eventDenials = 0,
   onEventChange,
 }: Props) {
+  // Active tab
   const [tab, setTab] = useState<TabId>("levels");
 
-  const [isLoading, setIsLoading] = useState(false);
+  // Loading and error states
+  const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  // Access levels enriched with their permitted security zones
   const [levelsState, setLevelsState] = useState<AccessLevel[]>(levels);
 
-  // Calculate permissions from the latest access levels.
-  const permissionsGranted = levelsState.reduce(
-    (sum, level) => sum + level.allowedZoneIds.length,
-    0,
-  );
+  // --------------------------------------------------
+  // Load access levels and permission assignments
+  // --------------------------------------------------
 
-  // Fetch access levels for the selected event.
   const loadLevels = useCallback(async () => {
     setIsLoading(true);
     setError(null);
 
     try {
-      const response = await fetch(`/api/events/${event.id}/access-levels`);
+      // Fetch access levels and their zone assignments together.
+      const [levelsResponse, assignmentsResponse] = await Promise.all([
+        fetch(`/api/events/${event.id}/access-levels`),
+        fetch(`/api/events/${event.id}/access-level-zones`),
+      ]);
 
-      const data = await response.json().catch(() => null);
+      // Parse responses.
+      const [levelsData, assignmentsData] = await Promise.all([
+        levelsResponse.json().catch(() => null),
+        assignmentsResponse.json().catch(() => null),
+      ]);
 
-      if (!response.ok) {
+      // Check access-level response.
+      if (!levelsResponse.ok) {
         throw new Error(
-          data?.detail ??
-            data?.error ??
-            `Backend request failed (${response.status}).`,
+          levelsData?.detail ??
+            levelsData?.error ??
+            `Access levels request failed (${levelsResponse.status}).`,
         );
       }
 
-      const fetchedLevels = Array.isArray(data) ? data : data?.levels;
-
-      if (!Array.isArray(fetchedLevels)) {
-        throw new Error("Invalid access levels response.");
+      // Check permission response.
+      if (!assignmentsResponse.ok) {
+        throw new Error(
+          assignmentsData?.detail ??
+            assignmentsData?.error ??
+            `Permissions request failed (${assignmentsResponse.status}).`,
+        );
       }
 
-      const normalizedLevels: AccessLevel[] = fetchedLevels.map((level) => ({
+      console.log("Raw access levels response:", levelsData);
+
+      // Validate access levels against the backend response schema.
+      const parsedLevels = AccessLevelResponseSchema.array().parse(
+        Array.isArray(levelsData) ? levelsData : (levelsData?.levels ?? []),
+      );
+
+      // The backend GET endpoint should return an array.
+      if (!Array.isArray(assignmentsData)) {
+        throw new Error("Invalid permissions response from the server.");
+      }
+
+      const assignments = assignmentsData as AccessLevelZoneAssignment[];
+
+      // Attach the permitted zone IDs to each access level.
+      const normalizedLevels: AccessLevel[] = parsedLevels.map((level) => ({
         ...level,
-        allowedZoneIds: Array.isArray(level.allowedZoneIds)
-          ? level.allowedZoneIds
-          : [],
+        allowedZoneIds: assignments
+          .filter((assignment) => assignment.access_level_id === level.id)
+          .map((assignment) => assignment.zone_id),
       }));
 
       setLevelsState(normalizedLevels);
@@ -91,19 +151,79 @@ export default function AccessControl({
       setError(
         loadError instanceof Error
           ? loadError.message
-          : "An unknown error occurred.",
+          : "Unable to load access control data.",
       );
     } finally {
       setIsLoading(false);
     }
   }, [event.id]);
 
-  // Load access levels whenever the selected event changes.
+  // --------------------------------------------------
+  // Handle permission changes
+  // --------------------------------------------------
+
+  const handlePermissionToggle = useCallback(
+    async (levelId: number, zoneId: number, allowed: boolean) => {
+      setError(null);
+
+      try {
+        let response: Response;
+
+        if (allowed) {
+          // Permission is being granted.
+          response = await fetch(`/api/events/${event.id}/access-level-zones`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              access_level_id: levelId,
+              zone_id: zoneId,
+            }),
+          });
+        } else {
+          // Permission is being revoked.
+          response = await fetch(
+            `/api/events/${event.id}/access-level-zones/${levelId}/${zoneId}`,
+            {
+              method: "DELETE",
+            },
+          );
+        }
+
+        if (!response.ok) {
+          const data = await response.json().catch(() => null);
+
+          throw new Error(
+            data?.detail ??
+              data?.error ??
+              `Permission update failed (${response.status}).`,
+          );
+        }
+
+        // Fetch the latest permissions from the backend.
+        await loadLevels();
+      } catch (toggleError) {
+        setError(
+          toggleError instanceof Error
+            ? toggleError.message
+            : "Unable to update this permission.",
+        );
+      }
+    },
+    [event.id, loadLevels],
+  );
+
+  // --------------------------------------------------
+  // Load data when the event changes
+  // --------------------------------------------------
+
   useEffect(() => {
     const timer = window.setTimeout(() => {
       void loadLevels();
     }, 0);
 
+    // Listen for access-control updates elsewhere in the application.
     const handleChange = () => {
       void loadLevels();
     };
@@ -116,8 +236,22 @@ export default function AccessControl({
     };
   }, [loadLevels]);
 
+  // --------------------------------------------------
+  // Derived statistics
+  // --------------------------------------------------
+
+  const permissionsGranted = levelsState.reduce(
+    (total, level) => total + level.allowedZoneIds.length,
+    0,
+  );
+
+  // --------------------------------------------------
+  // Render
+  // --------------------------------------------------
+
   return (
     <section className="flex flex-col gap-6">
+      {/* Header */}
       <AccessControlHeader
         event={event}
         organizationSlug={organizationSlug}
@@ -125,16 +259,31 @@ export default function AccessControl({
         onEventChange={onEventChange}
       />
 
+      {/* Statistics */}
       <AccessControlStats
         stats={[
-          { label: "Access levels", value: levelsState.length },
-          { label: "Security zones", value: zones.length },
-          { label: "Permissions granted", value: permissionsGranted },
-          { label: "Event denials", value: eventDenials },
+          {
+            label: "Access levels",
+            value: levelsState.length,
+          },
+          {
+            label: "Security zones",
+            value: zones.length,
+          },
+          {
+            label: "Permissions granted",
+            value: permissionsGranted,
+          },
+          {
+            label: "Event denials",
+            value: eventDenials,
+          },
         ]}
       />
 
+      {/* Main access-control container */}
       <div className="rounded-2xl border border-gray-200 bg-white">
+        {/* Navigation tabs */}
         <div
           role="tablist"
           aria-label="Access control configuration"
@@ -165,22 +314,27 @@ export default function AccessControl({
           })}
         </div>
 
+        {/* Tab content */}
         <div
           id={`panel-${tab}`}
           role="tabpanel"
           aria-labelledby={`tab-${tab}`}
           className="p-7"
         >
+          {/* Loading state */}
           {isLoading ? (
             <div className="flex items-center justify-center gap-2 py-10 text-sm text-gray-500">
               <Loader2 className="h-5 w-5 animate-spin" />
-              Loading access levels...
+              Loading access control data...
             </div>
           ) : error ? (
+            /* Error state */
             <div className="flex flex-col items-center gap-3 py-10 text-center">
               <AlertCircle className="h-8 w-8 text-red-500" />
 
-              <p className="text-sm text-red-600">{error}</p>
+              <p role="alert" className="text-sm text-red-600">
+                {error}
+              </p>
 
               <button
                 type="button"
@@ -191,12 +345,14 @@ export default function AccessControl({
               </button>
             </div>
           ) : (
+            /* Tab panels */
             <>
               {tab === "levels" && (
                 <AccessLevelsPanel
                   eventId={event.id}
                   levels={levelsState}
                   zones={zones}
+                  onChanged={() => void loadLevels()}
                 />
               )}
 
@@ -205,7 +361,11 @@ export default function AccessControl({
               )}
 
               {tab === "permissions" && (
-                <PermissionsPanel levels={levelsState} zones={zones} />
+                <PermissionsPanel
+                  levels={levelsState}
+                  zones={zones}
+                  onToggle={handlePermissionToggle}
+                />
               )}
             </>
           )}

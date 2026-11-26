@@ -1,0 +1,13 @@
+import { backendRequest } from "@/lib/server-api";
+
+export async function PATCH(
+  request: Request,
+  { params }: { params: Promise<{ id: string; registrationId: string }> },
+) {
+  const { id, registrationId } = await params;
+  return backendRequest(`/events/${id}/guest-registrations/${registrationId}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: await request.text(),
+  });
+}

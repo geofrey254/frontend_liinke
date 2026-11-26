@@ -8,7 +8,9 @@ import {
   CurrentOrganizationSchema,
 } from "@/lib/schemas/organization-schema";
 
-export async function getCurrentOrganization(): Promise<CurrentOrganization> {
+export async function getCurrentOrganization(
+  organizationSlug: string,
+): Promise<CurrentOrganization> {
   const session = await getServerSession(authOptions);
   const accessToken = session?.accessToken;
 
@@ -27,6 +29,7 @@ export async function getCurrentOrganization(): Promise<CurrentOrganization> {
     headers: {
       Authorization: `Bearer ${accessToken}`,
       Accept: "application/json",
+      "X-Organization-Slug": organizationSlug,
     },
     cache: "no-store",
   });

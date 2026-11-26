@@ -15,7 +15,10 @@ export async function PATCH(
   const { id } = await params;
   return backendRequest(`/guests/${id}`, {
     method: "PATCH",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      ...(await getActiveOrganizationHeaders()),
+      "Content-Type": "application/json",
+    },
     body: await request.text(),
   });
 }

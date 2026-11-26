@@ -1,3 +1,4 @@
+import { getActiveOrganizationHeaders } from "@/lib/server/active-organization";
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/auth";
@@ -41,6 +42,7 @@ export async function PATCH(
   const response = await fetch(`${backendUrl}/events/${id}`, {
     method: "PATCH",
     headers: {
+      ...(await getActiveOrganizationHeaders()),
       "Content-Type": "application/json",
       Authorization: `Bearer ${accessToken}`,
     },
@@ -61,5 +63,8 @@ export async function PATCH(
     );
   }
 
-  return NextResponse.json({ message: "Event updated successfully.", data: responseData });
+  return NextResponse.json({
+    message: "Event updated successfully.",
+    data: responseData,
+  });
 }

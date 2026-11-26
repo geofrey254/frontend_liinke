@@ -7,7 +7,10 @@ export async function PATCH(
   const { id, registrationId } = await params;
   return backendRequest(`/events/${id}/guest-registrations/${registrationId}`, {
     method: "PATCH",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      ...(await getActiveOrganizationHeaders()),
+      "Content-Type": "application/json",
+    },
     body: await request.text(),
   });
 }

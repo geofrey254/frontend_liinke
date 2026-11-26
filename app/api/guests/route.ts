@@ -8,7 +8,10 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   return backendRequest("/guests", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      ...(await getActiveOrganizationHeaders()),
+      "Content-Type": "application/json",
+    },
     body: await request.text(),
   });
 }

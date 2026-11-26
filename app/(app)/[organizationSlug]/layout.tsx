@@ -4,13 +4,19 @@ import { OrganizationProvider } from "@/components/layouts/dashboard/organizatio
 
 export default async function AppLayout({
   children,
+  params,
 }: Readonly<{
   children: React.ReactNode;
+  params: Promise<{ organizationSlug: string }>;
 }>) {
-  const currentOrganization = await getCurrentOrganization();
+  const { organizationSlug } = await params;
+  const currentOrganization = await getCurrentOrganization(organizationSlug);
 
   return (
-    <OrganizationProvider initialOrganization={currentOrganization}>
+    <OrganizationProvider
+      initialOrganization={currentOrganization}
+      organizationSlug={organizationSlug}
+    >
       <AppShell>{children}</AppShell>
     </OrganizationProvider>
   );

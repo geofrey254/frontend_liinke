@@ -96,6 +96,11 @@ export default function OrganizationDetails() {
                   <FiAlertCircle className="shrink-0" aria-hidden />
                   That URL is taken. Try another.
                 </p>
+              ) : slugStatus === "unknown" ? (
+                <p className="text-amber-700">
+                  We couldn&apos;t verify this URL right now. You can continue;
+                  we&apos;ll check again when you create your workspace.
+                </p>
               ) : (
                 <p className="text-black/50">
                   Letters, numbers and hyphens only. You can edit it.

@@ -17,6 +17,7 @@ export async function POST(
   return backendRequest(`/events/${id}/security-zones`, {
     method: "POST",
     headers: {
+      ...(await getActiveOrganizationHeaders()),
       "Content-Type": "application/json",
     },
     body: JSON.stringify(body),

@@ -6,7 +6,9 @@ export async function GET(
 ) {
   const { batchId, action } = await params;
   const query = new URL(request.url).search;
-  return backendRequest(`/guest-imports/${batchId}/${action.join("/")}${query}`);
+  return backendRequest(
+    `/guest-imports/${batchId}/${action.join("/")}${query}`,
+  );
 }
 
 export async function POST(
@@ -16,7 +18,10 @@ export async function POST(
   const { batchId, action } = await params;
   return backendRequest(`/guest-imports/${batchId}/${action.join("/")}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      ...(await getActiveOrganizationHeaders()),
+      "Content-Type": "application/json",
+    },
     body: await request.text(),
   });
 }
@@ -28,7 +33,10 @@ export async function PATCH(
   const { batchId, action } = await params;
   return backendRequest(`/guest-imports/${batchId}/${action.join("/")}`, {
     method: "PATCH",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      ...(await getActiveOrganizationHeaders()),
+      "Content-Type": "application/json",
+    },
     body: await request.text(),
   });
 }

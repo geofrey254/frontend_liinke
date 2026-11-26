@@ -1,3 +1,4 @@
+import { getActiveOrganizationHeaders } from "@/lib/server/active-organization";
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/auth";
@@ -41,6 +42,7 @@ export async function POST(
   const response = await fetch(`${backendUrl}/events/${id}/publish`, {
     method: "POST",
     headers: {
+      ...(await getActiveOrganizationHeaders()),
       "Content-Type": "application/json",
       Authorization: `Bearer ${accessToken}`,
     },

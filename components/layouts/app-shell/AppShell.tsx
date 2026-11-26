@@ -141,18 +141,26 @@ function SidebarContent({
       </Link>
 
       {/* Organization */}
-      <div className="mb-7 flex items-center gap-3 rounded-2xl border-2 border-white/20 px-3 py-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-white bg-teal-600 text-sm font-bold text-white">
-          {getInitials(organizationName)}
-        </span>
-        <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-white">
-            {organizationName}
-          </p>
-          <p className="text-[11px] uppercase tracking-widest text-white/45">
-            Organization
-          </p>
+      <div className="mb-7 rounded-2xl border-2 border-white/20 px-3 py-3">
+        <div className="flex items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-white bg-teal-600 text-sm font-bold text-white">
+            {getInitials(organizationName)}
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-white">
+              {organizationName}
+            </p>
+            <p className="text-[11px] uppercase tracking-widest text-white/45">
+              Organization
+            </p>
+          </div>
         </div>
+        <Link
+          href="/select-organization"
+          className="mt-3 inline-flex text-xs font-semibold text-teal-300 transition hover:text-white"
+        >
+          Switch organization
+        </Link>
       </div>
 
       <nav

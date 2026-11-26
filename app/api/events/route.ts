@@ -1,3 +1,4 @@
+import { getActiveOrganizationHeaders } from "@/lib/server/active-organization";
 // get events from the database
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
@@ -34,6 +35,7 @@ export async function POST(req: Request) {
   const response = await fetch(`${backendUrl}/events`, {
     method: "POST",
     headers: {
+      ...(await getActiveOrganizationHeaders()),
       "Content-Type": "application/json",
       Authorization: `Bearer ${accessToken}`,
     },
@@ -83,6 +85,7 @@ export async function GET() {
     const res = await fetch(`${backendUrl}/events`, {
       method: "GET",
       headers: {
+        ...(await getActiveOrganizationHeaders()),
         Authorization: `Bearer ${accessToken}`,
         Accept: "application/json",
       },

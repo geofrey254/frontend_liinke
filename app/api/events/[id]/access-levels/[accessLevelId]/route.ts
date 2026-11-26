@@ -18,6 +18,7 @@ export async function PATCH(request: Request, { params }: RouteContext) {
       {
         method: "PATCH",
         headers: {
+          ...(await getActiveOrganizationHeaders()),
           "Content-Type": "application/json",
         },
         body: JSON.stringify(body),

@@ -263,7 +263,7 @@ export default function Onboarding() {
       setCreated(org);
       setDone(true);
     } catch (err) {
-      if (err instanceof ApiError && err.status === 409) {
+      if (err instanceof ApiError && err.code === "SLUG_TAKEN") {
         // Someone claimed the slug between our check and the submit.
         setStep(0);
         setSlugStatus("taken");

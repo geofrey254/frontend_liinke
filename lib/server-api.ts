@@ -1,3 +1,4 @@
+import { getActiveOrganizationHeaders } from "@/lib/server/active-organization";
 import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
 import { authOptions } from "@/auth";
@@ -29,6 +30,7 @@ export async function backendRequest(
       headers: {
         Accept: "application/json",
         Authorization: `Bearer ${accessToken}`,
+        ...(await getActiveOrganizationHeaders()),
         ...init?.headers,
       },
       cache: "no-store",

@@ -17,6 +17,7 @@ export async function POST(request: Request, { params }: RouteContext) {
   return backendRequest(`/events/${id}/access-level-zones`, {
     method: "POST",
     headers: {
+      ...(await getActiveOrganizationHeaders()),
       "Content-Type": "application/json",
     },
     body: JSON.stringify(body),

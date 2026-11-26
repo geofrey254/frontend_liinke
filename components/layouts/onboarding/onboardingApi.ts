@@ -32,11 +32,13 @@ export interface OrganizationResponse {
 
 export class ApiError extends Error {
   status: number;
+  code?: string;
 
-  constructor(status: number, message: string) {
+  constructor(status: number, message: string, code?: string) {
     super(message);
     this.name = "ApiError";
     this.status = status;
+    this.code = code;
   }
 }
 
@@ -44,20 +46,30 @@ export class ApiError extends Error {
 
 async function parseError(res: Response): Promise<ApiError> {
   let message = "Something went wrong. Please try again.";
+  let code: string | undefined;
+
   try {
     const data = await res.json();
-    // FastAPI returns { detail: string } or { detail: [{ msg, loc, ... }] }
-    if (typeof data?.detail === "string") message = data.detail;
-    else if (Array.isArray(data?.detail) && data.detail[0]?.msg)
-      message = data.detail[0].msg;
+    const detail = data?.detail ?? data?.error;
+
+    if (typeof detail === "string") {
+      message = detail;
+    } else if (Array.isArray(detail) && detail[0]?.msg) {
+      message = detail[0].msg;
+    } else if (detail && typeof detail === "object") {
+      message = detail.message ?? detail.msg ?? message;
+      code = detail.code;
+    }
   } catch {
-    /* non-JSON error body */
+    // Keep the safe fallback for non-JSON error responses.
   }
-  return new ApiError(res.status, message);
+
+  return new ApiError(res.status, message, code);
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${BASE_URL}${path}`, {
+  const url = path.startsWith("/api/") ? path : `${BASE_URL}${path}`;
+  const res = await fetch(url, {
     credentials: "include",
     ...init,
   });
@@ -68,13 +80,20 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 /* ------------------------------ Endpoints --------------------------------- */
 
 /** Creates the organization. Throws ApiError(409) if the slug already exists. */
-export function createOrganization(payload: CreateOrganizationPayload) {
-  return request<OrganizationResponse>("/organization/me", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-    credentials: "include",
-  });
+export async function createOrganization(
+  payload: CreateOrganizationPayload,
+): Promise<OrganizationResponse> {
+  const result = await request<{ data: OrganizationResponse }>(
+    "/api/organization/me",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      credentials: "include",
+    },
+  );
+
+  return result.data;
 }
 
 /**
@@ -99,8 +118,16 @@ export async function checkSlugAvailability(
   signal?: AbortSignal,
 ): Promise<boolean> {
   const data = await request<{ available: boolean }>(
-    `/organizations/slug-available?slug=${encodeURIComponent(slug)}`,
-    { signal },
+    `/api/organization/slug-availability?slug=${encodeURIComponent(slug)}`,
+    { signal, cache: "no-store" },
   );
+
+  if (typeof data.available !== "boolean") {
+    throw new ApiError(
+      502,
+      "The server returned an invalid availability response.",
+    );
+  }
+
   return data.available;
 }

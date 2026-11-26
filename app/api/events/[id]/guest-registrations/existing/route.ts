@@ -7,7 +7,10 @@ export async function POST(
   const { id } = await params;
   return backendRequest(`/events/${id}/guest-registrations/existing`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      ...(await getActiveOrganizationHeaders()),
+      "Content-Type": "application/json",
+    },
     body: await request.text(),
   });
 }

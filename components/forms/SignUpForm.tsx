@@ -8,7 +8,11 @@ import {
 import { useSignUpStore } from "@/store/signup-store";
 import { useRouter } from "next/navigation";
 
-export default function SignUpForm() {
+type SignUpFormProps = { callbackUrl?: string };
+
+export default function SignUpForm({
+  callbackUrl = "/select-organization",
+}: SignUpFormProps) {
   const router = useRouter();
   const { signUp, loading, error } = useSignUpStore();
   const [formData, setFormData] = useState<SignUpFormData>({
@@ -47,7 +51,7 @@ export default function SignUpForm() {
     const successful = await signUp(formData);
 
     if (successful) {
-      router.push("/login");
+      router.push(`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`);
     }
   };
 

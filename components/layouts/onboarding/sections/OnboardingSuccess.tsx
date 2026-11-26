@@ -77,7 +77,7 @@ export default function OnboardingSuccess() {
       )}
 
       <Link
-        href="/dashboard"
+        href={`/${displaySlug}/dashboard`}
         className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-[0.95rem] font-semibold text-white transition-colors hover:bg-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
       >
         Go to dashboard

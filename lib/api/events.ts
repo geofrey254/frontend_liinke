@@ -3,6 +3,7 @@ import { type Event } from "@/lib/schemas/event-schema";
 export async function getEventBySlug(
   slug: string,
   accessToken: string,
+  organizationSlug: string,
 ): Promise<Event> {
   const backendUrl = process.env.BACKEND_API_URL?.replace(/\/+$/, "");
 
@@ -16,6 +17,7 @@ export async function getEventBySlug(
       method: "GET",
       headers: {
         Authorization: `Bearer ${accessToken}`,
+        "X-Organization-Slug": organizationSlug,
       },
       cache: "no-store",
     },

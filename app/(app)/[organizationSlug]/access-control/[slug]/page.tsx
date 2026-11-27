@@ -23,7 +23,7 @@ export default async function EventAccessControlPage({
   let event;
 
   try {
-    event = await getEventBySlug(slug, accessToken);
+    event = await getEventBySlug(slug, accessToken, organizationSlug);
   } catch {
     notFound();
   }

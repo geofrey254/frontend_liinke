@@ -1,4 +1,5 @@
 import { backendRequest } from "@/lib/server-api";
+import { getActiveOrganizationHeaders } from "@/lib/server/active-organization";
 
 export async function GET(
   _request: Request,

@@ -114,7 +114,7 @@ export async function GET() {
   }
 
   // 4. Forward the access token to FastAPI
-  const response = await fetch(`${backendUrl}/organization/me`, {
+  const response = await fetch(`${backendUrl}/me`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${accessToken}`,

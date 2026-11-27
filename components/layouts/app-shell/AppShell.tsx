@@ -12,6 +12,7 @@ import { SlOrganization } from "react-icons/sl";
 import {
   LayoutDashboard,
   CalendarDays,
+  Ticket,
   Users,
   BarChart3,
   Settings,
@@ -40,6 +41,7 @@ const mainNav: NavItem[] = [
   },
   { name: "Events", href: "/events", icon: CalendarDays, id: "events" },
   { name: "Guests", href: "/guests", icon: Users, id: "guests" },
+  { name: "Passes", href: "/passes", icon: Ticket, id: "passes" },
   { name: "Check In", href: "/check-in", icon: IoQrCode, id: "check-in" },
 ];
 

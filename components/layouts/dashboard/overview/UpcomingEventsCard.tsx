@@ -1,42 +1,131 @@
-"use client";
-
 import Link from "next/link";
-import { CalendarDays, ChevronRight } from "lucide-react";
-import { events } from "@/data/events";
-import { useOrganization } from "../organization-provider";
+import { CalendarX2 } from "lucide-react";
+import type { EventRow } from "./dashboardData";
+import { fmt, formatInZone, panel, pillOutline, relativeUntil } from "./UI";
 
-export function UpcomingEventsCard() {
-  const { organization } = useOrganization();
+const MAX_ROWS = 5;
+
+export function UpcomingEventsCard({
+  events,
+  slug,
+  now,
+}: {
+  events: EventRow[];
+  slug: string;
+  now: number;
+}) {
+  // Live first, then what's coming next. The API already tells us phase.
+  const rows = events
+    .filter((event) => event.phase === "live" || event.phase === "upcoming")
+    .sort((a, b) => {
+      if (a.phase !== b.phase) return a.phase === "live" ? -1 : 1;
+      return (a.startMs ?? Infinity) - (b.startMs ?? Infinity);
+    })
+    .slice(0, MAX_ROWS);
 
   return (
-    <div className="rounded-[24px] border border-black/10 bg-white p-5 shadow-sm md:p-6">
-      <div className="flex items-center justify-between">
+    <section className={`${panel} p-5 md:p-6`}>
+      <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-[0.72rem] font-bold uppercase tracking-[0.18em] text-teal-700">Upcoming events</p>
-          <h3 className="mt-2 text-xl font-bold">Keep the calendar moving</h3>
+          <h3 className="text-xl font-extrabold tracking-tight text-black">
+            Coming up
+          </h3>
+          <p className="mt-1 text-sm text-black/60">
+            Live and upcoming published events.
+          </p>
         </div>
         <Link
-          href={`/${organization.slug}/events`}
-          className="text-sm font-semibold text-black/50 hover:text-black"
+          href={`/${slug}/events`}
+          className="shrink-0 rounded-md text-sm font-semibold text-teal-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600"
         >
           View all
         </Link>
       </div>
-      <div className="mt-5 divide-y divide-black/10">
-        {events.map((event) => (
-          <div key={event.name} className="flex items-center gap-4 py-4 first:pt-0 last:pb-0">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#f8f8f8] text-black/50">
-              <CalendarDays className="h-4 w-4" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold">{event.name}</p>
-              <p className="mt-1 text-xs text-black/45">{event.date} · {event.guests.toLocaleString()} guests</p>
-            </div>
-            <span className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${event.status === "live" ? "bg-teal-50 text-teal-700" : "bg-black/5 text-black/50"}`}>{event.status}</span>
-            <ChevronRight className="hidden h-4 w-4 text-black/25 sm:block" />
-          </div>
-        ))}
-      </div>
-    </div>
+
+      {rows.length === 0 ? (
+        <div className="flex flex-col items-center py-10 text-center">
+          <CalendarX2 className="h-9 w-9 text-black/25" aria-hidden />
+          <p className="mt-3 font-semibold text-black">Nothing scheduled</p>
+          <p className="mt-1 max-w-xs text-sm text-black/55">
+            Publish an event with a start date and it will show up here.
+          </p>
+          <Link href={`/${slug}/events`} className={`${pillOutline} mt-5`}>
+            Go to events
+          </Link>
+        </div>
+      ) : (
+        <ul className="mt-5 divide-y divide-black/10">
+          {rows.map((event) => {
+            const month = formatInZone(
+              event.startAt,
+              { month: "short" },
+              event.timezone,
+            );
+            const day = formatInZone(
+              event.startAt,
+              { day: "numeric" },
+              event.timezone,
+            );
+            const time = formatInZone(
+              event.startAt,
+              { hour: "numeric", minute: "2-digit" },
+              event.timezone,
+            );
+            const live = event.phase === "live";
+            const meta = [
+              time,
+              event.venue,
+              event.eligible !== null
+                ? `${fmt(event.eligible)} ${event.eligible === 1 ? "guest" : "guests"}`
+                : event.capacity
+                  ? `Capacity ${fmt(event.capacity)}`
+                  : null,
+            ].filter(Boolean);
+
+            return (
+              <li key={event.id}>
+                <Link
+                  href={`/${slug}/events`}
+                  className="group flex items-center gap-4 py-4 transition first:pt-0 last:pb-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+                >
+                  <span
+                    aria-hidden
+                    className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl border-2 border-black bg-white leading-none"
+                  >
+                    <span className="text-[10px] font-semibold uppercase text-black/55">
+                      {month ?? "TBA"}
+                    </span>
+                    <span className="mt-0.5 text-lg font-extrabold">
+                      {day ?? ""}
+                    </span>
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-semibold text-black group-hover:underline">
+                      {event.name}
+                    </p>
+                    <p className="mt-0.5 truncate text-sm text-black/55">
+                      {meta.length ? meta.join(", ") : "Date to be set"}
+                    </p>
+                  </div>
+                  <span
+                    className={`shrink-0 whitespace-nowrap rounded-full border-2 px-2.5 py-0.5 text-xs font-semibold ${
+                      live
+                        ? "border-black bg-teal-600 text-white"
+                        : "border-teal-600 bg-white text-teal-700"
+                    }`}
+                  >
+                    {live
+                      ? "Live"
+                      : event.startMs
+                        ? relativeUntil(event.startMs, now)
+                        : "Upcoming"}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
   );
 }

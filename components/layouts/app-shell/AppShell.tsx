@@ -12,6 +12,7 @@ import { SlOrganization } from "react-icons/sl";
 import {
   LayoutDashboard,
   CalendarDays,
+  ChevronsUpDown,
   Ticket,
   Users,
   BarChart3,
@@ -53,7 +54,7 @@ const manageNav: NavItem[] = [
     icon: GoShieldCheck,
     id: "access-control",
   },
-  { name: "Reports", href: "/reports", icon: BarChart3, id: "reports" },
+  { name: "Reports", href: "/analytics", icon: BarChart3, id: "reports" },
 ];
 
 const settingsItem: NavItem = {
@@ -64,6 +65,18 @@ const settingsItem: NavItem = {
 };
 
 const allItems = [...mainNav, ...manageNav, settingsItem];
+
+// Pages that are reachable but not in the sidebar. They still need a title.
+const unlistedRoutes = [{ name: "Check-in", href: "/check-in" }];
+
+// The mobile bottom bar has room for four items plus "More".
+const quickNav = mainNav.filter((item) =>
+  ["dashboard", "events", "guests", "attendance"].includes(item.id),
+);
+
+function formatRole(role?: string) {
+  return role ? role.charAt(0).toUpperCase() + role.slice(1) : "Member";
+}
 
 function getInitials(value: string) {
   return value
@@ -88,18 +101,28 @@ type SidebarProps = {
   slug?: string;
   pathname: string;
   organizationName: string;
+  organizationLogoUrl?: string | null;
+  role?: string;
   userName: string;
   userEmail: string;
   onNavigate?: () => void;
+  /** Set for the mobile drawer, which shows a close button in the brand row. */
+  onClose?: () => void;
 };
+
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black";
 
 function SidebarContent({
   slug,
   pathname,
   organizationName,
+  organizationLogoUrl,
+  role,
   userName,
   userEmail,
   onNavigate,
+  onClose,
 }: SidebarProps) {
   const renderLink = (item: NavItem) => {
     const Icon = item.icon;
@@ -110,16 +133,17 @@ function SidebarContent({
         href={`/${slug}${item.href}`}
         onClick={onNavigate}
         aria-current={active ? "page" : undefined}
-        className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
+        className={`group flex h-10 items-center gap-3 rounded-xl px-3 text-sm font-medium transition ${focusRing} ${
           active
-            ? "bg-white font-semibold text-black"
-            : "text-white/65 hover:bg-white/10 hover:text-white"
+            ? "bg-white font-semibold text-black shadow-[3px_3px_0_0_#0d9488]"
+            : "text-white/70 hover:bg-white/10 hover:text-white"
         }`}
       >
         <Icon
           className={`h-4 w-4 shrink-0 ${
-            active ? "text-teal-600" : "text-white/45 group-hover:text-teal-400"
+            active ? "text-teal-600" : "text-white/50 group-hover:text-teal-400"
           }`}
+          aria-hidden
         />
         {item.name}
       </Link>
@@ -127,82 +151,115 @@ function SidebarContent({
   };
 
   return (
-    <div className="flex h-full flex-col px-4 py-5">
-      <Link
-        href={`/${slug}/dashboard`}
-        onClick={onNavigate}
-        className="mb-6 inline-flex w-fit rounded-md px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-      >
-        <Image
-          src="/logos/whitecrop.png"
-          alt="Liinke Logo"
-          width={500}
-          height={500}
-          className="w-24"
-        />
-      </Link>
-
-      {/* Organization */}
-      <div className="mb-7 rounded-2xl border-2 border-white/20 px-3 py-3">
-        <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-white bg-teal-600 text-sm font-bold text-white">
-            {getInitials(organizationName)}
-          </span>
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-white">
-              {organizationName}
-            </p>
-            <p className="text-[11px] uppercase tracking-widest text-white/45">
-              Organization
-            </p>
-          </div>
-        </div>
+    <div className="flex h-full flex-col">
+      {/* Brand row. Same height as the top bar so the divider lines up. */}
+      <div className="flex h-16 shrink-0 items-center justify-between gap-3 border-b-2 border-white/15 px-5">
         <Link
-          href="/select-organization"
-          className="mt-3 inline-flex text-xs font-semibold text-teal-300 transition hover:text-white"
+          href={`/${slug}/dashboard`}
+          onClick={onNavigate}
+          aria-label="Liinke, go to dashboard"
+          className={`rounded-md transition hover:opacity-85 ${focusRing}`}
         >
-          Switch organization
+          <Image
+            src="/logos/whitecrop.png"
+            alt=""
+            width={985}
+            height={268}
+            sizes="128px"
+            priority
+            className="h-auto w-32"
+          />
         </Link>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            autoFocus
+            aria-label="Close menu"
+            className={`flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white/70 transition hover:bg-white hover:text-black ${focusRing}`}
+          >
+            <X className="h-4 w-4" aria-hidden />
+          </button>
+        )}
       </div>
 
-      <nav
-        className="flex flex-1 flex-col gap-7 overflow-y-auto"
-        aria-label="Main"
-      >
-        {[
-          { title: "Workspace", items: mainNav },
-          { title: "Manage", items: manageNav },
-        ].map((group) => (
-          <div key={group.title} className="flex flex-col gap-1">
-            <p className="mb-1.5 px-3 text-[10px] font-bold uppercase tracking-widest text-white/40">
-              {group.title}
-            </p>
-            {group.items.map(renderLink)}
-          </div>
-        ))}
-      </nav>
-
-      <div className="mt-4 flex flex-col gap-1 border-t-2 border-white/15 pt-4">
-        {renderLink(settingsItem)}
-
-        <div className="mt-2 flex items-center gap-3 rounded-2xl bg-white/5 p-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-white bg-teal-600 text-xs font-bold text-white">
-            {getInitials(userName || userEmail)}
+      <div className="flex min-h-0 flex-1 flex-col px-4 pb-4 pt-5">
+        {/* Organization switcher */}
+        <Link
+          href="/select-organization"
+          onClick={onNavigate}
+          aria-label={`${organizationName}. Switch organization`}
+          title={`${organizationName}: switch organization`}
+          className={`group flex items-center gap-3 rounded-2xl border-2 border-white/20 p-3 transition hover:border-white ${focusRing}`}
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-white bg-teal-600 text-sm font-bold text-white">
+            {organizationLogoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={organizationLogoUrl}
+                alt=""
+                className="h-full w-full bg-white object-contain p-0.5"
+              />
+            ) : (
+              getInitials(organizationName)
+            )}
           </span>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-white">
-              {userName || "Signed in"}
-            </p>
-            <p className="truncate text-xs text-white/50">{userEmail}</p>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-semibold text-white">
+              {organizationName}
+            </span>
+            <span className="mt-0.5 block truncate text-xs text-white/55">
+              {formatRole(role)}
+            </span>
+          </span>
+          <ChevronsUpDown
+            className="h-4 w-4 shrink-0 text-white/40 transition group-hover:text-teal-300"
+            aria-hidden
+          />
+        </Link>
+
+        {/* Navigation. The side padding keeps the active shadow from clipping. */}
+        <nav
+          className="-mx-1 mt-6 flex flex-1 flex-col gap-6 overflow-y-auto px-1 pb-1"
+          aria-label="Main"
+        >
+          {[
+            { title: "Workspace", items: mainNav },
+            { title: "Manage", items: manageNav },
+          ].map((group) => (
+            <div key={group.title} className="flex flex-col gap-1">
+              <p className="mb-1 px-3 text-xs font-semibold text-white/45">
+                {group.title}
+              </p>
+              {group.items.map(renderLink)}
+            </div>
+          ))}
+        </nav>
+
+        {/* Footer */}
+        <div className="mt-4 flex flex-col gap-3 border-t-2 border-white/15 pt-4">
+          <div className="-mx-1 px-1">{renderLink(settingsItem)}</div>
+
+          <div className="flex items-center gap-3 rounded-2xl bg-white/[0.07] p-2.5">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-white bg-teal-600 text-xs font-bold text-white">
+              {getInitials(userName || userEmail)}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-semibold text-white">
+                {userName || "Signed in"}
+              </p>
+              <p className="truncate text-xs text-white/55">{userEmail}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => signOut({ callbackUrl: "/" })}
+              aria-label="Sign out"
+              title="Sign out"
+              className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-white/60 transition hover:bg-red-400/15 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
+            >
+              <LogOut className="h-4 w-4" aria-hidden />
+            </button>
           </div>
-          <button
-            onClick={() => signOut({ callbackUrl: "/" })}
-            aria-label="Sign out"
-            title="Sign out"
-            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-white/60 transition hover:bg-red-400/15 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
-          >
-            <LogOut className="h-4 w-4" />
-          </button>
         </div>
       </div>
     </div>
@@ -249,7 +306,7 @@ export default function AppShell({
   children: React.ReactNode;
 }>) {
   const pathname = usePathname();
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
   const object = useOrganization();
   const [openModal, setOpenModal] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -272,6 +329,19 @@ export default function AppShell({
 
   const organizationName = object?.organization?.name || "Organization";
   const organizationSlug = object?.organization?.slug;
+  const organizationLogoUrl = object?.organization?.logo_url;
+
+  // While the session loads, don't flash the signed-out page at signed-in users.
+  if (status === "loading") {
+    return (
+      <div className="min-h-screen bg-[#f8f8f8] lg:grid lg:grid-cols-[272px_1fr]">
+        <div className="hidden bg-black lg:block" aria-hidden />
+        <div role="status" className="p-8 text-sm text-black/60">
+          Loading your workspace…
+        </div>
+      </div>
+    );
+  }
 
   if (!session?.user) {
     return <DashboardSignedOut />;
@@ -281,8 +351,9 @@ export default function AppShell({
   const userEmail = session.user.email || "";
 
   const currentPage =
-    allItems.find((item) => matches(pathname, organizationSlug, item.href))
-      ?.name || "Dashboard";
+    [...allItems, ...unlistedRoutes].find((item) =>
+      matches(pathname, organizationSlug, item.href),
+    )?.name || "Dashboard";
 
   const now = new Date();
   const todayLong = now.toLocaleDateString("en-US", {
@@ -296,6 +367,8 @@ export default function AppShell({
     slug: organizationSlug,
     pathname,
     organizationName,
+    organizationLogoUrl,
+    role: object?.membership?.role,
     userName,
     userEmail,
   };
@@ -310,7 +383,7 @@ export default function AppShell({
       </a>
 
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-screen bg-black lg:block">
+      <aside className="sticky top-0 hidden h-screen bg-black lg:block lg:h-dvh">
         <SidebarContent {...sidebarProps} />
       </aside>
 
@@ -328,16 +401,10 @@ export default function AppShell({
             aria-label="Navigation"
             className="absolute inset-y-0 left-0 w-72 max-w-[85vw] border-r-2 border-white/20 bg-black"
           >
-            <button
-              onClick={() => setMobileNavOpen(false)}
-              className="absolute right-3 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/70 transition hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
-              aria-label="Close menu"
-            >
-              <X className="h-4 w-4" />
-            </button>
             <SidebarContent
               {...sidebarProps}
               onNavigate={() => setMobileNavOpen(false)}
+              onClose={() => setMobileNavOpen(false)}
             />
           </aside>
         </div>
@@ -395,7 +462,7 @@ export default function AppShell({
         aria-label="Quick navigation"
         className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t-2 border-black bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
-        {mainNav.map((item) => {
+        {quickNav.map((item) => {
           const Icon = item.icon;
           const active = matches(pathname, organizationSlug, item.href);
           return (

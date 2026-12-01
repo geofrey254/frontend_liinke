@@ -206,7 +206,7 @@ export default function OrganizationSettings() {
                 </span>
 
                 <span className="text-xs text-black/50">
-                  PNG, JPG, SVG or WebP, up to {MAX_LOGO_MB} MB
+                  PNG, JPG or WebP, up to {MAX_LOGO_MB} MB
                 </span>
               </label>
             )}

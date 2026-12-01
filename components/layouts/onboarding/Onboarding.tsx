@@ -175,7 +175,7 @@ export default function Onboarding() {
     let error: string | null = null;
 
     if (!ACCEPTED_LOGO.includes(file.type)) {
-      error = "Upload a PNG, JPG, SVG or WebP image.";
+      error = "Upload a PNG, JPG or WebP image.";
     } else if (file.size > MAX_LOGO_MB * 1024 * 1024) {
       error = `That file is too large. Keep it under ${MAX_LOGO_MB} MB.`;
     }

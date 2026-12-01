@@ -118,14 +118,6 @@ export const STEPS = [
 
 export const MAX_LOGO_MB = 2;
 
-export const ACCEPTED_LOGO = [
-  "image/png",
-
-  "image/jpeg",
-
-  "image/svg+xml",
-
-  "image/webp",
-];
+export const ACCEPTED_LOGO = ["image/png", "image/jpeg", "image/webp"];
 
 /* -------------------------------------------------------------------------- */

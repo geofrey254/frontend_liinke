@@ -96,20 +96,21 @@ export async function createOrganization(
   return result.data;
 }
 
-/**
- * Uploads the logo after the organization exists. The backend should store the
- * file, set `logo_url` and return the updated organization.
- */
-export function uploadOrganizationLogo(organizationId: number, file: File) {
+/** Uploads the logo through the authenticated Next.js proxy for the active workspace. */
+export async function uploadOrganizationLogo(
+  _organizationId: number,
+  file: File,
+) {
   const body = new FormData();
   body.append("file", file);
-  return request<OrganizationResponse>(
-    `/organizations/${organizationId}/logo`,
+  const result = await request<{ data: OrganizationResponse }>(
+    "/api/organization/logo",
     {
       method: "POST",
       body,
     },
   );
+  return result.data;
 }
 
 /** Live availability check used while the user types a slug. */

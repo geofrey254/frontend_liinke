@@ -3,6 +3,7 @@
 import {
   createContext,
   useContext,
+  useCallback,
   useEffect,
   useState,
   type ReactNode,
@@ -11,6 +12,9 @@ import { CurrentOrganization } from "@/lib/schemas/organization-schema";
 import Link from "next/link";
 
 const OrganizationContext = createContext<CurrentOrganization | null>(null);
+const OrganizationUpdateContext = createContext<
+  ((organization: CurrentOrganization) => void) | null
+>(null);
 
 export function OrganizationProvider({
   children,
@@ -23,6 +27,20 @@ export function OrganizationProvider({
 }) {
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [organizationOverride, setOrganizationOverride] = useState<{
+    source: CurrentOrganization;
+    value: CurrentOrganization;
+  } | null>(null);
+  const organization =
+    organizationOverride?.source === initialOrganization
+      ? organizationOverride.value
+      : initialOrganization;
+  const setOrganization = useCallback(
+    (value: CurrentOrganization) => {
+      setOrganizationOverride({ source: initialOrganization, value });
+    },
+    [initialOrganization],
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -79,8 +97,10 @@ export function OrganizationProvider({
   }
 
   return (
-    <OrganizationContext.Provider value={initialOrganization}>
-      {children}
+    <OrganizationContext.Provider value={organization}>
+      <OrganizationUpdateContext.Provider value={setOrganization}>
+        {children}
+      </OrganizationUpdateContext.Provider>
     </OrganizationContext.Provider>
   );
 }
@@ -93,4 +113,14 @@ export function useOrganization() {
     );
   }
   return organization;
+}
+
+export function useUpdateOrganization() {
+  const updateOrganization = useContext(OrganizationUpdateContext);
+  if (updateOrganization === null) {
+    throw new Error(
+      "useUpdateOrganization must be used within an OrganizationProvider",
+    );
+  }
+  return updateOrganization;
 }

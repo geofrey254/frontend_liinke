@@ -73,8 +73,25 @@ const sectionContent: Record<
 };
 
 function toDateTimeLocal(value: string | null | undefined) {
-  return value ? value.slice(0, 16) : null;
+  if (!value) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value.slice(0, 16);
+  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60_000);
+  return local.toISOString().slice(0, 16);
 }
+
+type EventDayItem = {
+  id: number;
+  day_number: number;
+  title: string;
+  day_date: string;
+  start_at: string | null;
+  end_at: string | null;
+  venue_name: string | null;
+  venue_address: string | null;
+  capacity: number | null;
+  status: string;
+};
 
 export function EventForm({
   activeSection,
@@ -126,23 +143,95 @@ export function EventForm({
   });
   const [now, setNow] = React.useState(() => Date.now());
   const [isSaving, setIsSaving] = React.useState(false);
+  const [scheduleEventId, setScheduleEventId] = React.useState<string>(
+    initialEvent?.id ? String(initialEvent.id) : "",
+  );
+  const [eventDays, setEventDays] = React.useState<EventDayItem[]>([]);
+  const [savingDayId, setSavingDayId] = React.useState<number | null>(null);
+  const [scheduleReload, setScheduleReload] = React.useState(0);
 
   React.useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 60_000);
     return () => window.clearInterval(timer);
   }, []);
 
+  React.useEffect(() => {
+    if (!scheduleEventId) return;
+    let active = true;
+    fetch(`/api/events/${scheduleEventId}/days`, { cache: "no-store" })
+      .then(async (response) => {
+        const payload = await response.json().catch(() => null);
+        if (!response.ok)
+          throw new Error(payload?.error ?? "Could not load event days.");
+        return payload;
+      })
+      .then((payload) => {
+        if (active)
+          setEventDays(
+            Array.isArray(payload) ? payload : (payload?.days ?? []),
+          );
+      })
+      .catch((error) => {
+        if (active)
+          toast.error(
+            error instanceof Error
+              ? error.message
+              : "Could not load event days.",
+          );
+      });
+    return () => {
+      active = false;
+    };
+  }, [scheduleEventId, scheduleReload]);
+
+  async function saveEventDay(day: EventDayItem) {
+    if (!scheduleEventId) return;
+    setSavingDayId(day.id);
+    try {
+      const response = await fetch(
+        `/api/events/${scheduleEventId}/days/${day.id}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            start_at: day.start_at
+              ? new Date(day.start_at).toISOString()
+              : null,
+            end_at: day.end_at ? new Date(day.end_at).toISOString() : null,
+            venue_name: day.venue_name,
+            venue_address: day.venue_address,
+            capacity: day.capacity,
+          }),
+        },
+      );
+      const payload = await response.json().catch(() => null);
+      if (!response.ok)
+        throw new Error(
+          payload?.error ?? payload?.detail ?? "Could not save this day.",
+        );
+      toast.success(`${day.title} schedule saved`);
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Could not save this day.",
+      );
+    } finally {
+      setSavingDayId(null);
+    }
+  }
+
   async function onSubmit(data: CreateEventPayload, isDraft = false) {
     setIsSaving(true);
     try {
+      const targetEventId =
+        initialEvent?.id ?? (scheduleEventId ? Number(scheduleEventId) : null);
       const response = await fetch(
-        isDraft
-          ? initialEvent
-            ? `/api/events/${initialEvent.id}`
-            : "/api/events/draft"
-          : "/api/events",
+        targetEventId
+          ? `/api/events/${targetEventId}`
+          : isDraft
+            ? "/api/events/draft"
+            : "/api/events",
         {
-          method: isDraft && initialEvent ? "PATCH" : "POST",
+          method: targetEventId ? "PATCH" : "POST",
           headers: {
             "Content-Type": "application/json",
           },
@@ -160,6 +249,12 @@ export function EventForm({
         );
       }
 
+      const savedId =
+        responseData?.data?.id ?? responseData?.id ?? initialEvent?.id;
+      if (savedId) {
+        setScheduleEventId(String(savedId));
+        setScheduleReload((value) => value + 1);
+      }
       toast.success(isDraft ? "Draft saved" : "Event created", {
         description: isDraft
           ? "Your draft is ready to edit from the Drafts tab."
@@ -197,11 +292,13 @@ export function EventForm({
   async function handlePublish() {
     try {
       const isValid = await form.trigger();
-      if (!isValid || !initialEvent) return;
+      const targetEventId =
+        initialEvent?.id ?? (scheduleEventId ? Number(scheduleEventId) : null);
+      if (!isValid || !targetEventId) return;
 
       setIsSaving(true);
       const data = form.getValues() as CreateEventPayload;
-      const updateResponse = await fetch(`/api/events/${initialEvent.id}`, {
+      const updateResponse = await fetch(`/api/events/${targetEventId}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -217,7 +314,7 @@ export function EventForm({
       }
 
       const publishResponse = await fetch(
-        `/api/events/${initialEvent.id}/publish`,
+        `/api/events/${targetEventId}/publish`,
         {
           method: "POST",
           headers: {
@@ -405,6 +502,126 @@ export function EventForm({
                   />
                 ))}
               </div>
+              {scheduleEventId ? (
+                <div className="space-y-4 rounded-2xl border border-black/10 bg-black/[0.02] p-4">
+                  <div>
+                    <h3 className="font-semibold">Daily schedule</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Liinke creates one event day for each calendar date
+                      between the event start and end. You can adjust each
+                      day&apos;s entry window independently.
+                    </p>
+                  </div>
+                  {eventDays.map((day) => (
+                    <div
+                      key={day.id}
+                      className="rounded-xl border border-black/10 bg-white p-4"
+                    >
+                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                        <div className="font-semibold">{day.title}</div>
+                        <span className="text-xs text-muted-foreground">
+                          {new Date(
+                            `${day.day_date}T00:00:00`,
+                          ).toLocaleDateString()}
+                        </span>
+                      </div>
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        <Field>
+                          <FieldLabel>Entry opens</FieldLabel>
+                          <Input
+                            type="datetime-local"
+                            value={toDateTimeLocal(day.start_at) ?? ""}
+                            onChange={(event) =>
+                              setEventDays((current) =>
+                                current.map((item) =>
+                                  item.id === day.id
+                                    ? {
+                                        ...item,
+                                        start_at: event.target.value
+                                          ? new Date(
+                                              event.target.value,
+                                            ).toISOString()
+                                          : null,
+                                      }
+                                    : item,
+                                ),
+                              )
+                            }
+                          />
+                        </Field>
+                        <Field>
+                          <FieldLabel>Entry closes</FieldLabel>
+                          <Input
+                            type="datetime-local"
+                            value={toDateTimeLocal(day.end_at) ?? ""}
+                            onChange={(event) =>
+                              setEventDays((current) =>
+                                current.map((item) =>
+                                  item.id === day.id
+                                    ? {
+                                        ...item,
+                                        end_at: event.target.value
+                                          ? new Date(
+                                              event.target.value,
+                                            ).toISOString()
+                                          : null,
+                                      }
+                                    : item,
+                                ),
+                              )
+                            }
+                          />
+                        </Field>
+                      </div>
+                      <div className="mt-3 max-w-xs">
+                        <Field>
+                          <FieldLabel>
+                            Daily attendance capacity (optional)
+                          </FieldLabel>
+                          <Input
+                            type="number"
+                            min="0"
+                            value={day.capacity ?? ""}
+                            onChange={(event) =>
+                              setEventDays((current) =>
+                                current.map((item) =>
+                                  item.id === day.id
+                                    ? {
+                                        ...item,
+                                        capacity:
+                                          event.target.value === ""
+                                            ? null
+                                            : Number(event.target.value),
+                                      }
+                                    : item,
+                                ),
+                              )
+                            }
+                            placeholder="Use event capacity"
+                          />
+                        </Field>
+                      </div>
+                      <div className="mt-3 flex justify-end">
+                        <button
+                          type="button"
+                          onClick={() => void saveEventDay(day)}
+                          disabled={savingDayId === day.id}
+                          className="rounded-full border border-black/15 px-4 py-2 text-sm font-semibold hover:border-black disabled:opacity-50"
+                        >
+                          {savingDayId === day.id
+                            ? "Saving…"
+                            : "Save day schedule"}
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="rounded-xl bg-black/[0.03] p-3 text-sm text-muted-foreground">
+                  After saving the event, Liinke will generate its daily
+                  schedule here. Each day can have its own entry window.
+                </p>
+              )}
               <Controller
                 name="venue_name"
                 control={form.control}
@@ -543,16 +760,18 @@ export function EventForm({
                   ? "Save changes"
                   : "Save draft"}
             </button>
-            {initialEvent?.status === "draft" && activeSection === "guests" && (
-              <button
-                type="button"
-                onClick={handlePublish}
-                disabled={isSaving}
-                className="rounded-full bg-teal-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {isSaving ? "Publishing..." : "Publish event"}
-              </button>
-            )}
+            {(initialEvent?.status === "draft" ||
+              (!initialEvent && Boolean(scheduleEventId))) &&
+              activeSection === "guests" && (
+                <button
+                  type="button"
+                  onClick={handlePublish}
+                  disabled={isSaving}
+                  className="rounded-full bg-teal-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {isSaving ? "Publishing..." : "Publish event"}
+                </button>
+              )}
             {activeSection !== "guests" && (
               <button
                 type="button"

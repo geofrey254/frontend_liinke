@@ -32,8 +32,10 @@ const MembershipSchema = z.object({
   id: z.number(),
   user_id: z.number(),
   organization_id: z.number(),
-  role: z.enum(["owner", "admin", "member"]),
-  status: z.enum(["active", "inactive"]),
+  role: z.enum(["owner", "admin", "member", "security"]),
+  status: z.string(),
+  permissions: z.array(z.string()).nullable().optional(),
+  effective_permissions: z.array(z.string()).optional(),
   created_at: z.string().optional(),
   updated_at: z.string().optional(),
 });

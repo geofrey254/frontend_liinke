@@ -103,6 +103,7 @@ type SidebarProps = {
   organizationName: string;
   organizationLogoUrl?: string | null;
   role?: string;
+  permissions?: string[];
   userName: string;
   userEmail: string;
   onNavigate?: () => void;
@@ -119,11 +120,15 @@ function SidebarContent({
   organizationName,
   organizationLogoUrl,
   role,
+  permissions = [],
   userName,
   userEmail,
   onNavigate,
   onClose,
 }: SidebarProps) {
+  const visibleManageNav = manageNav.filter(
+    (item) => item.id !== "team" || permissions.includes("manage_team"),
+  );
   const renderLink = (item: NavItem) => {
     const Icon = item.icon;
     const active = matches(pathname, slug, item.href);
@@ -225,7 +230,7 @@ function SidebarContent({
         >
           {[
             { title: "Workspace", items: mainNav },
-            { title: "Manage", items: manageNav },
+            { title: "Manage", items: visibleManageNav },
           ].map((group) => (
             <div key={group.title} className="flex flex-col gap-1">
               <p className="mb-1 px-3 text-xs font-semibold text-white/45">
@@ -369,6 +374,7 @@ export default function AppShell({
     organizationName,
     organizationLogoUrl,
     role: object?.membership?.role,
+    permissions: object?.membership?.effective_permissions ?? [],
     userName,
     userEmail,
   };

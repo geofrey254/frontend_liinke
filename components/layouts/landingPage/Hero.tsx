@@ -54,35 +54,6 @@ export default function Hero() {
             </Link>
           </div>
         </div>
-
-        {/* Product showcase — spans the full width below the copy */}
-        <div className="relative hidden md:block mx-auto mt-14 w-full max-w-6xl sm:mt-16 lg:mt-20">
-          {/* Soft teal glow behind the devices */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-[-10%] bottom-[-10%] top-[10%] -z-10 bg-[radial-gradient(ellipse_at_center,#f0faf7_0%,transparent_70%)]"
-          />
-
-          {/* Laptop */}
-          <div className="mx-auto w-full lg:w-[74%]">
-            <LaptopFrame>
-              <DashboardCard />
-            </LaptopFrame>
-          </div>
-
-          {/* Phone — overlaps the laptop's right edge */}
-          <div className="absolute -bottom-6 right-1 z-10 hidden w-[26%] min-w-[140px] max-w-[230px] sm:block lg:right-0 lg:w-[20%]">
-            <PhoneFrame />
-          </div>
-
-          {/* Floating cards — large screens only */}
-          <div className="absolute left-0 top-6 z-20 hidden lg:block xl:-left-4">
-            <ScanToast />
-          </div>
-          <div className="absolute bottom-10 left-0 z-20 hidden w-[27%] max-w-[300px] lg:block xl:-left-4">
-            <CheckInsCard />
-          </div>
-        </div>
       </div>
     </section>
   );

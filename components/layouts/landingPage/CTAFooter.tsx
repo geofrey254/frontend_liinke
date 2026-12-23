@@ -1,27 +1,27 @@
 import Link from "next/link";
 import { FaStarOfLife } from "react-icons/fa";
+import { headingFont } from "@/fonts/fonts";
 
 export function CtaFooter() {
   return (
-    <section className="bg-black">
-      <div className="container-px mx-auto py-20 sm:py-24 px-4 md:px-6 2xl:px-24">
+    <section className="bg-black md:px-24">
+      <div className="px-4 md:px-6 2xl:px-24 mx-auto py-20 sm:py-24">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-teal-400">
-              Get Started Today
-            </p>
-            <h2 className="mt-4 flex flex-wrap items-center gap-3 text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-[44px] md:text-6xl w-[80%]">
+            <h2
+              className={`${headingFont.className} mt-4 flex flex-wrap items-center gap-3 text-4xl font-extrabold leading-[1.1] tracking-tight text-white w-[80%] md:text-6xl 2xl:text-7xl`}
+            >
               Run events with confidence{" "}
               <FaStarOfLife className="inline-block w-8 h-8 relative -top-[0.125rem]" />
             </h2>
           </div>
 
           <div>
-            <p className="max-w-md text-base leading-relaxed text-white/45">
+            <p className="max-w-md text-base leading-relaxed text-white/80">
               Replace manual guest management, reduce operational risk, and gain
               complete visibility into every event.
             </p>
-            <p className="mt-3 text-sm text-white/35">
+            <p className="mt-3 text-sm text-white/75">
               Manage access. Track attendance. Operate smarter.
             </p>
 

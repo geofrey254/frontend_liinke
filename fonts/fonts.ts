@@ -1,4 +1,9 @@
-import { Work_Sans } from "next/font/google";
+import { Anton, Work_Sans } from "next/font/google";
+
+export const headingFont = Anton({
+  subsets: ["latin"],
+  weight: "400",
+});
 
 export const worksans = Work_Sans({
   subsets: ["latin"],

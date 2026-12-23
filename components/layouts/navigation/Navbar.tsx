@@ -41,7 +41,7 @@ export default function Navbar() {
 
   return (
     <nav className="relative w-full px-4 md:px-6 2xl:px-24 py-4 shadow-md border-b-2 border-black bg-white z-50">
-      <div className="flex justify-between items-center h-12 mx-auto gap-3">
+      <div className="flex justify-between items-center h-12 mx-auto gap-3 px-4 md:px-6 2xl:px-24">
         <Link href="/" className="flex items-center">
           <Image
             src="/logos/cropped.png"

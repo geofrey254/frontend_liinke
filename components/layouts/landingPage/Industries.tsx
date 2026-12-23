@@ -1,3 +1,5 @@
+import { headingFont } from "@/fonts/fonts";
+
 const INDUSTRIES = [
   {
     name: "Universities",
@@ -32,16 +34,15 @@ export function Industries() {
       id="industries"
       className="bg-black py-20 sm:py-24 px-4 md:px-6 2xl:px-24"
     >
-      <div className="container-px mx-auto grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="px-4 md:px-6 2xl:px-24 mx-auto grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
         {/* Left */}
         <div className="max-w-lg">
-          <p className="text-xs font-bold uppercase tracking-wider text-teal-400">
-            Industries
-          </p>
-          <h2 className="mt-4 text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-[44px] w-[90%]">
+          <h2
+            className={`${headingFont.className} mt-4 text-4xl font-extrabold leading-[1.1] tracking-tight text-white w-[90%] md:text-6xl 2xl:text-7xl`}
+          >
             Built for organizations that run events at scale
           </h2>
-          <p className="mt-5 max-w-sm text-base leading-relaxed text-white/45">
+          <p className="mt-5 max-w-sm text-base leading-relaxed text-white/80">
             From 500-seat ceremonies to 50,000-person summits — Liinke handles
             it.
           </p>
@@ -52,10 +53,10 @@ export function Industries() {
           {INDUSTRIES.map((ind) => (
             <div
               key={ind.name}
-              className="grid grid-cols-1 gap-3 rounded-2xl border border-teal-600 bg-white/3 p-6 sm:grid-cols-[180px_1fr] sm:items-center sm:gap-6"
+              className="grid grid-cols-1 gap-3 rounded-2xl border border-white bg-white/3 p-6 sm:grid-cols-[180px_1fr] sm:items-center sm:gap-6"
             >
               <h3 className="text-[15px] font-bold text-white">{ind.name}</h3>
-              <p className="text-[13px] leading-relaxed text-white/40">
+              <p className="text-[13px] leading-relaxed text-white/80">
                 {ind.description}
               </p>
             </div>

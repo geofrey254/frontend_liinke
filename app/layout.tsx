@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 // google fonts
-import { Geist } from "next/font/google";
+import { Space_Grotesk } from "next/font/google";
 import Providers from "./providers";
 
-const geist = Geist({
+const geist = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {

@@ -1,3 +1,6 @@
+import { headingFont } from "@/fonts/fonts";
+import { FaStarOfLife } from "react-icons/fa6";
+
 const ENTERPRISE_FEATURES = [
   {
     title: "Multi-team workspaces",
@@ -33,13 +36,12 @@ const ENTERPRISE_FEATURES = [
 export function Enterprise() {
   return (
     <section className="bg-white py-20 sm:py-24 px-4 md:px-6 2xl:px-24">
-      <div className="container-px mx-auto grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-16">
+      <div className="px-4 md:px-6 2xl:px-24 mx-auto grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-16">
         {/* Left */}
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-teal-600">
-            Enterprise
-          </p>
-          <h2 className="mt-4 text-4xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-[44px]">
+          <h2
+            className={`${headingFont.className} mt-4 text-4xl font-extrabold leading-[1.1] tracking-tight text-ink md:text-6xl 2xl:text-7xl`}
+          >
             Designed for enterprise operations
           </h2>
           <p className="mt-5 max-w-md text-base leading-relaxed text-ink/55">
@@ -54,7 +56,7 @@ export function Enterprise() {
             </div>
             <div className="h-px flex-1 bg-gray-300" />
             <div className="text-right">
-              <p className="text-3xl font-extrabold text-teal-600">50K+</p>
+              <p className="text-3xl font-extrabold text-teal-600">1K+</p>
               <p className="mt-1 text-[12px] text-ink/40">attendees</p>
             </div>
           </div>
@@ -68,9 +70,11 @@ export function Enterprise() {
               className="rounded-2xl bg-gray-100 px-6 py-5 border border-gray-200"
             >
               <div className="flex items-start gap-3">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600" />
+                <FaStarOfLife />{" "}
                 <div>
-                  <h3 className="text-[15px] font-bold text-ink">{f.title}</h3>
+                  <h3 className="text-[15px] font-bold text-black">
+                    {f.title}
+                  </h3>
                   <p className="mt-1 text-[13px] leading-relaxed text-ink/45">
                     {f.description}
                   </p>

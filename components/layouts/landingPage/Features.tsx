@@ -7,6 +7,7 @@ import {
   HiOutlineChatBubbleLeftRight,
 } from "react-icons/hi2";
 import type { IconType } from "react-icons";
+import { headingFont } from "@/fonts/fonts";
 
 interface Feature {
   icon: IconType;
@@ -89,10 +90,10 @@ export function Features() {
       <div className="container-px mx-auto">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-teal-600">
-              Features
-            </p>
-            <h2 className="mt-4 max-w-lg text-4xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-[44px]">
+
+            <h2
+              className={`${headingFont.className} max-w-lg text-4xl font-medium leading-[1.1] tracking-tight text-ink md:text-6xl 2xl:text-7xl`}
+            >
               Learn about our product and core features
             </h2>
           </div>
@@ -113,7 +114,9 @@ export function Features() {
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-teal-600">
                   <Icon size={18} />
                 </span>
-                <h3 className="mt-5 text-lg font-bold text-ink">{f.title}</h3>
+                <h3 className="mt-5 text-lg font-semibold text-ink">
+                  {f.title}
+                </h3>
                 <p className="mt-2.5 text-[14px] leading-relaxed text-ink/50">
                   {f.description}
                 </p>

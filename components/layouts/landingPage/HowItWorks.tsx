@@ -1,4 +1,6 @@
 import { Button } from "@/components/ui/button";
+import { headingFont } from "@/fonts/fonts";
+import Link from "next/link";
 
 const STEPS = [
   {
@@ -35,41 +37,44 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section className="bg-white py-20 sm:py-24 px-4 md:px-6 2xl:px-24">
-      <div className="container-px mx-auto grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-12">
+    <section className="bg-white/65 py-20 sm:py-24 px-4 md:px-24">
+      <div className="mx-auto flex flex-col px-4 md:px-6 2xl:px-24">
         {/* Left */}
-        <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-teal-600">
-            How It Works
-          </p>
-          <h2 className="mt-4 text-4xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-[44px]">
-            Spreadsheet to secure guest access in minutes
-          </h2>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-ink/55">
-            A five-step workflow that eliminates manual coordination and
-            replaces it with intelligent, automated guest operations.
-          </p>
-          <Button size="lg" className="mt-8" asChild>
-            <a href="#get-started">Get Started Free</a>
-          </Button>
+        <div className="grid grid-cols-2 xl:mr-12 2xl:mr-40">
+          <div>
+            <Button
+              size="lg"
+              className="mt-8 rounded-full bg-black hover:bg-teal-60"
+              asChild
+            >
+              <Link href="/signup">Try For Free</Link>
+            </Button>
+          </div>
+          <div>
+            <h2
+              className={`${headingFont.className} mt-4 text-4xl leading-[1.1] tracking-tight text-black md:text-6xl 2xl:text-7xl`}
+            >
+              Spreadsheet to secure guest access in minutes
+            </h2>
+            <p className="mt-5 max-w-full text-lg leading-relaxed text-ink/55">
+              A five-step workflow that eliminates manual coordination and
+              replaces it with intelligent, automated guest operations.
+            </p>
+          </div>
         </div>
 
         {/* Right: timeline */}
-        <ol className="relative flex flex-col">
-          {STEPS.map((step, i) => (
+        <ol className="relative grid grid-cols-3 gap-4 md:mt-12">
+          {STEPS.map((step) => (
             <li
               key={step.number}
-              className="relative flex gap-5 pb-10 last:pb-0"
+              className="relative flex px-8 py-6 bg-black rounded-lg"
             >
-              {i !== STEPS.length - 1 && (
-                <span className="absolute left-3.75 top-8 h-[calc(100%-1rem)] w-px bg-line" />
-              )}
-              <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-600 text-[11px] font-bold text-white">
-                {step.number}
-              </span>
               <div className="pt-0.5">
-                <h3 className="text-base font-bold text-ink">{step.title}</h3>
-                <p className="mt-1.5 max-w-md text-[14px] leading-relaxed text-ink/50">
+                <h3 className="text-base md:text-xl font-bold text-white">
+                  {step.title}
+                </h3>
+                <p className="mt-1.5 max-w-md text-[14px] leading-relaxed text-white/60">
                   {step.description}
                 </p>
               </div>

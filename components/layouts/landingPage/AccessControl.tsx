@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { headingFont } from "@/fonts/fonts";
 
 const ACCESS_LEVELS = [
   { role: "VIPs", scope: "Full venue access" },
@@ -22,13 +23,12 @@ const ZONES = [
 export function AccessControl() {
   return (
     <section className="bg-gray-100 py-20 sm:py-24 px-4 md:px-6 2xl:px-24">
-      <div className="container-px mx-auto grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-16">
+      <div className="container-px mx-auto px-4 md:px-6 2xl:px-24 grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-16">
         {/* Left */}
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-teal-600">
-            Access Control
-          </p>
-          <h2 className="mt-4 text-4xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-[44px]">
+          <h2
+            className={`${headingFont.className} mt-4 text-4xl font-extrabold leading-[1.1] tracking-tight text-ink md:text-6xl 2xl:text-7xl`}
+          >
             Beyond invitations. Built for access governance.
           </h2>
           <p className="mt-5 max-w-md text-base leading-relaxed text-ink/55">
